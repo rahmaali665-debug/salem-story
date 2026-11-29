@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسرح الدمى: شارع الفريج</title>
+<style>
+@font-face{font-family:Tj;font-weight:700;src:url(assets/fonts/tajawal-700.woff2) format('woff2')}
+@font-face{font-family:Tj;font-weight:800;src:url(assets/fonts/tajawal-800.woff2) format('woff2')}
+@font-face{font-family:Nk;src:url(assets/fonts/noto-naskh-arabic.woff2) format('woff2')}
+:root{--ink:#1f3b4d;--red:#b3122e;--green:#1f8a4c;--orange:#e8833a;--paper:#fffaf0;--line:#e6d9bf}
+*{box-sizing:border-box}
+body{margin:0;background:#f3ead8;color:var(--ink);font-family:Nk,'Segoe UI',Tahoma,sans-serif;line-height:1.9}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3,.tag,.btn{font-family:Tj,'Segoe UI',Tahoma,sans-serif}
+/* ---------- the puppet theatre: same street, same Salem and teacher as the interactive story ---------- */
+.theatre-box{width:100%;aspect-ratio:16/9;position:relative}
+#theatre{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:top right;right:0;overflow:hidden;border-radius:18px;background:#6b3f1f;box-shadow:0 10px 30px #0004}
+#theatre .back{position:absolute;left:70px;right:70px;top:80px;bottom:96px;overflow:hidden;background:#87ceeb}
+#theatre .back img.st{position:absolute;top:-40px;left:-1430px;height:560px}
+#theatre .road{position:absolute;left:0;right:0;top:470px;bottom:0;background:#5d6166}
+#theatre .kerb{position:absolute;left:0;right:0;top:458px;height:14px;background:repeating-linear-gradient(90deg,#f2c230 0 60px,#333 60px 120px)}
+#theatre .zebra{position:absolute;left:400px;width:340px;top:474px;bottom:0;background:repeating-linear-gradient(180deg,#f4f4f4 0 12px,transparent 12px 24px)}
+.pup{position:absolute;z-index:1}
+.pup img{display:block;height:100%;width:auto;filter:drop-shadow(0 6px 5px #0005)}
+.pup::after{content:'';position:absolute;left:50%;translate:-50% 0;top:92%;width:14px;height:400px;background:linear-gradient(90deg,#a8743f,#d9a466 45%,#8a5a2b);border-radius:6px;z-index:-1}
+.car img{filter:drop-shadow(0 4px 3px #0005)}
+.car::after{width:10px}
+#theatre .salem{left:520px;top:178px;height:288px}
+#theatre .teacher{left:620px;top:98px;height:372px}
+#theatre .car1{left:780px;top:398px;height:118px}
+#theatre .car2{left:20px;top:408px;height:104px}
+#theatre .curtain{position:absolute;top:0;bottom:0;width:110px;background:repeating-linear-gradient(90deg,#9c0f26 0 18px,#c8173a 18px 34px,#7d0b1e 34px 46px);box-shadow:inset 0 -30px 40px #0004;z-index:3}
+#theatre .curtain.l{left:0;border-radius:0 0 60px 0}
+#theatre .curtain.r{right:0;border-radius:0 0 0 60px}
+#theatre .valance{position:absolute;left:0;right:0;top:0;height:84px;background:repeating-linear-gradient(90deg,#9c0f26 0 30px,#b8132f 30px 60px);border-bottom:8px solid #e3b23c;z-index:4;display:flex;align-items:center;justify-content:center}
+#theatre .valance b{font-family:Tj;font-weight:800;font-size:42px;color:#fff;background:#1f3b4d;padding:0 34px;border-radius:14px;border:4px solid #e3b23c}
+#theatre .board{position:absolute;left:0;right:0;bottom:0;height:104px;background:linear-gradient(#c98a4b,#8f5a2a);border-top:8px solid #e3b23c;z-index:5;display:flex;align-items:center;justify-content:center;gap:40px}
+#theatre .board span{font-family:Tj;font-weight:800;font-size:30px;color:#fff;text-shadow:0 2px 3px #0006}
+#theatre .label{position:absolute;z-index:2;font-family:Tj;font-weight:800;font-size:24px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:0 12px}
+#theatre .l1{left:448px;top:196px}
+#theatre .l2{left:818px;top:120px}
+/* ---------- the script ---------- */
+header{text-align:center;margin:6px 0 16px}
+header h1{font-size:clamp(26px,5vw,40px);margin:0;color:var(--red);text-wrap:balance}
+header p{margin:4px 0 0;font-size:18px}
+.btn{display:inline-block;margin:14px 6px 0;font-size:18px;font-weight:800;padding:6px 22px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+section{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 22px;margin:16px 0;min-width:0}
+section h2{margin:0 0 6px;font-size:24px;color:var(--ink)}
+.tag{display:inline-block;font-size:15px;font-weight:700;background:#1f3b4d;color:#fff;border-radius:8px;padding:0 10px;margin-inline-start:8px;vertical-align:middle}
+.act{color:#6b5a3a;font-style:normal}
+.act::before{content:'(';}.act::after{content:')'}
+.who{font-family:Tj;font-weight:800;color:var(--red)}
+.all{font-family:Tj;font-weight:800;color:var(--green)}
+.ok{color:var(--green);font-weight:700}.q{color:var(--orange);font-weight:700}
+ol.steps{padding-inline-start:26px;margin:6px 0}
+ol.steps li{margin:4px 0}
+.chant{text-align:center;font-family:Tj;font-weight:800;font-size:24px;color:var(--green);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid section{margin:0}
+ul{margin:4px 0;padding-inline-start:22px}
+small.src{display:block;font-size:14px;line-height:1.7;color:#55606b;overflow-wrap:anywhere}
+@media print{body{background:#fff}.btn{display:none}section{break-inside:avoid;border-color:#ccc}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>مسرح الدمى: «شارع الفريج»</h1>
+  <p>الحلقة 2 — العبور الآمن · التربية للمواطنة، الصف الثاني · 6 دقائق</p>
+</header>
+
+<div class="theatre-box" id="tbox">
+ <div id="theatre" role="img" aria-label="مسرح دمى فيه دمية سالم ودمية المعلم علي على عصوين، أمام شارع فيه ممر مشاة وسيارتان كرتونيتان">
+  <div class="back">
+   <img class="st" src="assets/images/street.jpg" alt="">
+   <div class="road"></div><div class="kerb"></div><div class="zebra"></div>
+   <div class="pup car car2"><img src="assets/images/car-silver.webp" alt=""></div>
+   <div class="pup car car1"><img src="assets/images/car-red.webp" alt=""></div>
+   <div class="pup teacher"><img src="assets/images/teacher/f0.webp" alt="دمية المعلم علي"></div>
+   <div class="pup salem"><img src="assets/images/salem/f0.webp" alt="دمية سالم"></div>
+  </div>
+  <div class="label l1">سالم</div><div class="label l2">المعلم علي</div>
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="valance"><b>مسرح الدمى: شارع الفريج</b></div>
+  <div class="board"><span>أقفُ</span><span>أنظرُ يسارًا ويمينًا ويسارًا</span><span>أنتظرُ</span><span>أعبرُ مع الكبير</span></div>
+ </div>
+</div>
+
+<div style="text-align:center">
+  <a class="btn" href="index.html">↩ القصة التفاعلية</a>
+  <button class="btn" type="button" onclick="window.print()">🖨 طباعة النص</button>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<section>
+  <h2>الشخصيات</h2>
+  <ul>
+   <li>دمية سالم: قميص مدرسي وحقيبة ظهر، بلا غترة.</li>
+   <li>دمية المعلم علي: ثوب وغترة وعقال.</li>
+   <li>المعلمة الحقيقية: الراوية.</li>
+  </ul>
+</section>
+<section>
+  <h2>الأدوات</h2>
+  <ul>
+   <li>خلفية الشارع: رصيفان وممر مشاة بخطوط أفقية، والمكتبة في الجهة الأخرى.</li>
+   <li>سيارتان كرتونيتان واقفتان، وسيارة ثالثة متحركة، وصورة الصديق أحمد.</li>
+   <li>بطاقات العبور الأربع (مرفق 4).</li>
+   <li>مع كل تلميذ: <span class="ok">✔ خضراء</span> و<span class="q">؟ برتقالية</span>.</li>
+  </ul>
+</section>
+</div>
+
+<section>
+  <h2>المشهد الأول: نتذكّر <span class="tag">دقيقة</span></h2>
+  <p><span class="who">الراوية:</span> أتذكرون سالمًا؟ وصل إلى المدرسة بسلام. ماذا أوصته أمه؟<br>
+  <span class="act">التلاميذ: «قبل أن تعبرَ الطريقَ، قِفْ وانظُرْ يا سالم».</span><br>
+  <span class="act">تدخل دمية سالم تمشي على الرصيف بعيدًا عن الحافة، وخلفها دمية المعلم علي.</span><br>
+  <span class="who">سالم:</span> صباحُ الخيرِ يا أصدقائي! سأذهبُ مع المعلمِ علي إلى المكتبةِ في الجهةِ الأخرى.</p>
+</section>
+
+<section>
+  <h2>المشهد الثاني: الخطأ <span class="tag">دقيقتان</span></h2>
+  <p><span class="act">تظهر صورة أحمد خلف السيارتين الواقفتين.</span><br>
+  <span class="who">سالم:</span> هذا صديقي أحمدُ هناك! سأركضُ إليهِ من بينِ السيارتين!<br>
+  <span class="act">يميل سالم ليركض. ترفع الراوية يدها: «توقّف!»، وتتجمّد الدميتان قبل أن تنزل الدمية إلى الشارع.</span><br>
+  <span class="who">الراوية:</span> ماذا تتوقّعون أن يحدث؟ <span class="act">إجابات قصيرة، دون تفاصيل مخيفة</span><br>
+  <span class="who">الراوية:</span> هل ما يفعله سالم صحيح؟ ارفعوا <span class="ok">✔</span> أو <span class="q">؟</span><br>
+  <span class="act">يرفع التلاميذ ؟ البرتقالية.</span><br>
+  <span class="who">الراوية:</span> إذن نادوه معًا!<br>
+  <span class="all">التلاميذ: انتظرْ يا سالم!</span><br>
+  <span class="act">يرجع سالم خطوة إلى الرصيف.</span><br>
+  <span class="who">سالم:</span> شكرًا يا أصدقائي! السيارتانِ تُخفيانِني، فلا يراني السائقُ.<br>
+  <span class="who">المعلم علي:</span> أحسنتَ يا سالم. نعبرُ معًا من ممرِّ المشاة، من مكانٍ واضحٍ يرانا فيه السائق.</p>
+</section>
+
+<section>
+  <h2>المشهد الثالث: النمذجة الصحيحة <span class="tag">دقيقتان</span></h2>
+  <p><span class="act">تمشي الدميتان إلى ممر المشاة. يمسك سالم يد المعلم علي. ترفع الراوية بطاقة كل خطوة لحظة نطقها.</span><br>
+  <span class="who">الراوية:</span> عُدّوا الخطوات معنا على أصابعكم.</p>
+  <ol class="steps">
+   <li><span class="who">سالم:</span> أقِفُ على الرصيفِ قبلَ الخطّ. <span class="act">إصبع واحد، والكفّ مرفوعة</span></li>
+   <li><span class="who">سالم:</span> أنظرُ يسارًا… ثم يمينًا… ثم يسارًا مرة أخرى. <span class="act">تُدار رأس الدمية ببطء، ويدير التلاميذ رؤوسهم معها. إصبعان</span></li>
+   <li><span class="who">سالم:</span> أنتظرُ حتى يخلوَ الطريقُ، أو تقفَ السيارةُ تمامًا. <span class="act">تقترب السيارة الثالثة وتقف. ثلاثة أصابع</span><br>
+     <span class="who">سالم:</span> يا معلمي، الطريقُ آمنٌ، هل نعبر؟<br>
+     <span class="who">المعلم علي:</span> نعم، الآنَ نعبرُ، ونواصلُ النظرَ ونحنُ نعبر.</li>
+   <li><span class="who">سالم:</span> أعبرُ ماشيًا مع الكبير. <span class="act">تعبر الدميتان معًا ببطء. أربعة أصابع</span></li>
+  </ol>
+  <p><span class="who">الراوية:</span> هل فعل سالم الصواب؟ <span class="act">يرفع التلاميذ ✔ الخضراء</span><br>
+  <span class="act">يصل سالم إلى الرصيف المقابل، ويصافح أحمد.</span></p>
+</section>
+
+<section>
+  <h2>الختام <span class="tag">دقيقة</span></h2>
+  <p>يردد الجميع مرتين مع التصفيق:</p>
+  <p class="chant">«يسارًا ويمينًا ثمّ اليسارْ… وأعبرُ مع الكبارْ»</p>
+</section>
+
+<div class="grid">
+<section>
+  <h2>أسئلة التوقف</h2>
+  <ol class="steps">
+   <li>ماذا تتوقعون أن يحدث؟ ← لا يراه السائق.</li>
+   <li>ماذا يفعل سالم؟ ← يقف وينتظر، ويعبر من الممر مع المعلم.</li>
+   <li>بعد أن نظر يسارًا ويمينًا، أين ينظر؟ ← يسارًا مرة أخرى.</li>
+  </ol>
+  <p>يرفع الصف البطاقات معًا، وتدوّن المعلمة أسماء من يتأخر في العدّ لتتابعهم في محطتي العبور.</p>
+</section>
+<section>
+  <h2>الفروق الفردية</h2>
+  <ul>
+   <li><b>دعم:</b> يجلس قرب المسرح ويحمل بطاقة خطوة واحدة يرفعها في دورها؛ لكل خطوة كلمة وحركة («قف» كفّ مرفوعة، «انظر» إشارة إلى العين).</li>
+   <li><b>إثراء:</b> يحرّك دمية سالم في إعادة قصيرة، أو يقترح خطأً آخر يصححه زملاؤه.</li>
+  </ul>
+</section>
+</div>
+
+<section>
+  <h2>ما يتجنبه العرض</h2>
+  <ul>
+   <li>أصوات الفرامل والصراخ وتصوير أي حادث؛ الدمية لا تصطدم بشيء ولا تسقط.</li>
+   <li>سيارة «شريرة» أو سائق مخيف، ووصف سالم بأنه «ولد سيئ»: أخطأ ثم تعلّم.</li>
+   <li>عبارة «السيارات تقف دائمًا»؛ الطفل يتأكد بعينه، ولا يعبر وحده أبدًا.</li>
+  </ul>
+  <small class="src">ترتيب النظر «يسارًا ثم يمينًا ثم يسارًا» يوافق السير على الجانب الأيمن في مملكة البحرين، والسائق ملزم بتخفيف السرعة والتوقف عند ممر المشاة.
+  مصادر: Daily Tribune, «Know the rules before you step out»: newsofbahrain.com/bahrain/140524.html ·
+  Daily Tribune, «Are Bahrain’s school gates safe for kids?»: newsofbahrain.com/en/article/are-bahrains-school-gates-safe-for-kids</small>
+</section>
+</div>
+<script>
+// the theatre keeps its 1280×720 drawing and scales to the page width
+function fitT(){const b=document.getElementById('tbox'),t=document.getElementById('theatre');t.style.transform='scale('+(b.clientWidth/1280)+')'}
+addEventListener('resize',fitT);fitT();
+</script>
+</body>
+</html>
