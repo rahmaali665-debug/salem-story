@@ -35,14 +35,15 @@ function holdBall(){S.ball.classList.add('held');const step=()=>{place(S.ball,..
 function dropBall(){cancelAnimationFrame(holdRaf);holdRaf=0;S.ball.classList.remove('held','pick');S.t.style.zIndex='';S.ball.style.zIndex=''}
 function pupils(ok){const box=$('pupils');box.innerHTML='';box.className=ok===undefined?'':ok?'all':'one';if(ok===undefined)return;
   for(let i=0;i<(ok?6:1);i++){const m=document.createElement('img');m.src='assets/images/kid-'+(ok?'yes':'unsure')+'.webp';m.alt=ok?'تلميذ يرفع علامة صح':'تلميذ يفكر حائرًا: لنفكر مرة أخرى';m.style.animationDelay=(i*.18)+'s';box.appendChild(m)}}
-function hideUI(){$('stage').classList.remove('busq','crossq');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
+function freeze(on=true){$('stage').classList.toggle('freeze',on)}
+function hideUI(){$('stage').classList.remove('busq','crossq','freeze');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
 function stepAside(maxRight){let left=parseFloat(S.t.style.left);const w=S.t.offsetWidth||279;
   if(left+w>maxRight&&parseFloat(S.t.style.top)<300){const d=left+w-maxRight;left-=d;walkPair(800,true);[S.t,S.s].forEach(e=>{e.style.transition='left .8s ease-in-out';void e.offsetWidth;e.style.left=(parseFloat(e.style.left)-d)+'px'})}
   return left+w}
 function besideTeacher(right){$('bubble').classList.remove('wide');const b=$('bubble'),x=right+30,room=1262-x;b.classList.toggle('talk',room>=300);
   if(room>=300){b.style.left=x+'px';b.style.width=Math.min(450,room)+'px';b.style.setProperty('--tail',Math.max(40,parseFloat(S.t.style.top)+70-90)+'px')}else{b.style.left=b.style.width=''}}
-function say(t){$('btext').textContent=t;$('bubble').style.display='block';besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279))}
-function ask(q,a,b){$('btext').textContent=q;$('bubble').style.display='block';
+function say(t,who){$('who').textContent=who||'المعلم علي';$('btext').textContent=t;$('bubble').style.display='block';besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279))}
+function ask(q,a,b){$('who').textContent='المعلم علي';$('btext').textContent=q;$('bubble').style.display='block';
   if($('stage').classList.contains('busq')){besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279));const u=$('bubble');u.classList.add('wide');u.style.width='auto'}else besideTeacher(stepAside(790));$('chA').querySelector('span').textContent=a;$('chB').querySelector('span').textContent=b;$('choices').style.display='flex';$('vote').style.display='block'}
 function waitTap(label){return new Promise(r=>{const b=$('tap');b.textContent=label||'التالي';b.style.display='block';b.onclick=()=>{b.style.display='none';r()}})}
 // success: a talking cloud on the teacher's side (the pair steps left if there is no room)
@@ -93,7 +94,7 @@ const scenes={
   async intro(){bob(true);S.bg.style.transform='translateX(-700px)';await sleep(2300);bob(false)},
   q:['يَمْشي سالِمٌ مَعي إِلى المَدْرَسَةِ. أَيْنَ يَمْشي سالِمٌ؟','عَلى حافَةِ الرَّصيفِ','بَعيدًا عَنِ الحافَةِ'],
   good:1,
-  async wrong(){feet(S.s,560,EDGE);await sleep(900);S.c1.style.transition='left 1.6s ease-out';place(S.c1,820,590);await sleep(1600);return 'الحافَةُ قَريبَةٌ مِنَ السَّيّاراتِ. الماشي الآمِنُ يَمْشي بَعيدًا عَنِ الحافَةِ.'},
+  async wrong(){feet(S.s,560,EDGE);await sleep(900);S.c1.style.transition='left 1.6s ease-out';place(S.c1,820,590);await sleep(1600);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لَوْ زَلَّتْ قَدَمُ سالِمٍ؟ الحافَةُ قَريبَةٌ مِنَ السَّيّاراتِ، فَنَمْشي بَعيدًا عَنْها.'},
   async right(){feet(S.s,600,SIDE-30);bob(true);S.bg.style.transform='translateX(-1300px)';await sleep(2300);bob(false);return 'سالِمٌ يَمْشي بَعيدًا عَنِ الحافَةِ، بِجانِبِ المُعَلِّمِ عَلِيٍّ.'}
  },
  ball:{
@@ -101,9 +102,11 @@ const scenes={
   async intro(){await sleep(300);place(S.ball,648,600);S.ball.style.transform='rotate(-360deg)';await sleep(1300)},
   q:['تَدَحْرَجَتْ كُرَةُ سالِمٍ إِلى الشّارِعِ! ماذا يَفْعَلُ سالِمٌ؟','يَجْري خَلْفَ الكُرَةِ','يَبْقى عَلى الرَّصيفِ، وَيَطْلُبُ مِنَ المُعَلِّمِ إِحْضارَها'],
   good:1,
-  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,560,ROADY);await sleep(700);S.c1.style.transition='left 1.4s ease-out';place(S.c1,760,590);await sleep(1500);return 'تَوَقَّفَتِ السَّيّارَةُ فَجْأَةً! لا نَجْري خَلْفَ الكُرَةِ إِلى الشّارِعِ.'},
+  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,560,ROADY);await sleep(700);S.c1.style.transition='left 1.4s ease-out';place(S.c1,760,590);await sleep(1500);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ؟ السّائِقُ قَدْ لا يَراهُ، وَقَدْ لا يَقْدِرُ أَنْ يَقِفَ. لا نَجْري خَلْفَ الكُرَةِ إِلى الشّارِعِ.'},
   async right(){S.s.src=IMG.salem;
-   say('نَنْتَظِرُ حَتّى يَصيرَ الشّارِعُ خالِيًا مِنَ السَّيّاراتِ.');look('down');await sleep(900);S.c1.style.transition='left 2.4s linear';place(S.c1,-500,590);await sleep(2500);
+   // Salem stays on the pavement and asks his teacher for the ball
+   say('«يا أُسْتاذُ، كُرَتي! لَنْ أَنْزِلَ إِلى الشّارِعِ».','سالم');look('down');await sleep(2200);
+   say('أَحْسَنْتَ يا سالِمُ! نَنْتَظِرُ حَتّى يَصيرَ الشّارِعُ خالِيًا مِنَ السَّيّاراتِ.');look('down');await sleep(900);S.c1.style.transition='left 2.4s linear';place(S.c1,-500,590);await sleep(2500);
    say('صارَ الشّارِعُ خالِيًا، فَيُحْضِرُ المُعَلِّمُ الكُرَةَ.');
    // 1) the teacher walks to the ball, bends and picks it up
    const bw=S.ball.offsetWidth||80,bcx=parseFloat(S.ball.style.left)+bw/2,bfoot=parseFloat(S.ball.style.top)+bw+6;
@@ -124,13 +127,19 @@ const scenes={
   async intro(){S.c1.style.transition='left 3s linear';S.c2.style.transition='left 3.2s linear';void S.c1.offsetWidth;place(S.c1,-500,548);place(S.c2,1400,572);await sleep(1800)},
   q:['وَصَلْنا إِلى حافَةِ الرَّصيفِ، وَالسَّيّاراتُ تَتَحَرَّكُ. ماذا يَفْعَلُ سالِمٌ؟','يَعْبُرُ الآنَ بِسُرْعَةٍ','يَقِفُ وَيَنْتَظِرُ مَعَ المُعَلِّمِ'],
   good:1,
-  async wrong(){pairOn=true;salemFront(true);S.s.style.transition='top 1s ease-in,left 1s';feet(S.s,470,ROADY+40);setTimeout(()=>{salemFront(false);pairOn=false},1000);await sleep(500);S.c2.style.transition='none';place(S.c2,-480,572);void S.c2.offsetWidth;S.c2.style.transition='left 1.5s ease-out';S.c2.style.left='-10px';await sleep(1600);return 'تَوَقَّفَتِ السَّيّارَةُ فَجْأَةً! لا نَعْبُرُ وَالسَّيّاراتُ تَتَحَرَّكُ، وَنَنْتَظِرُ الكَبيرَ.'},
+  async wrong(){pairOn=true;salemFront(true);S.s.style.transition='top 1s ease-in,left 1s';feet(S.s,470,ROADY+40);setTimeout(()=>{salemFront(false);pairOn=false},1000);await sleep(500);S.c2.style.transition='none';place(S.c2,-480,572);void S.c2.offsetWidth;S.c2.style.transition='left 1.5s ease-out';S.c2.style.left='-10px';await sleep(1600);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لَوْ لَمْ تَقِفِ السَّيّارَةُ؟ لا نَعْبُرُ وَالسَّيّاراتُ تَتَحَرَّكُ، وَنَنْتَظِرُ الكَبيرَ.'},
   async right(){look('down');say('نَنْتَظِرُ حَتّى تَقِفَ السَّيّاراتُ تَمامًا.');
    // three cars come and stop before the zebra: one from the left, two from the right
    [S.c1,S.c2,S.c3].forEach(c=>{c.style.transition='none'});place(S.c1,1500,548);place(S.c3,1950,548);place(S.c2,-480,572);void S.c1.offsetWidth;
    S.c1.style.transition='left 2.4s cubic-bezier(.2,.7,.3,1)';S.c3.style.transition='left 2.9s cubic-bezier(.2,.7,.3,1)';S.c2.style.transition='left 2.6s cubic-bezier(.2,.7,.3,1)';
    S.c1.style.left='858px';S.c3.style.left='1168px';S.c2.style.left='-22px';await sleep(3000);
-   say('وَقَفَتِ السَّيّاراتُ تَمامًا. نَنْظُرُ يَمينًا وَيَسارًا… ثُمَّ نَعْبُرُ مَعًا.');await sleep(2200);
+   // before stepping off: hold the teacher's hand, then look left, right and left again
+   say('وَقَفَتِ السَّيّاراتُ تَمامًا. أَمْسَكَ سالِمٌ يَدَ مُعَلِّمِهِ.');await sleep(1800);
+   const turn=b=>[S.t,S.s].forEach(e=>e.classList.toggle('back',b));
+   S.s.src=SF.look;S.t.src=TF.point;
+   say('نَنْظُرُ يَسارًا…');turn(true);await sleep(1100);
+   say('ثُمَّ يَمينًا…');turn(false);await sleep(1100);
+   say('ثُمَّ يَسارًا مَرَّةً أُخْرى… الطَّريقُ آمِنٌ، نَعْبُرُ مَعًا.');turn(true);await sleep(1300);turn(false);await sleep(300);
    S.t.style.transition='top 2.4s ease-in-out,left 2.4s';S.s.style.transition='top 2.4s ease-in-out,left 2.4s';crossPair(true);feet(S.t,600,712);feet(S.s,480,706);await sleep(2500);crossPair(false);$('bubble').style.display='none';
    return 'وَقَفَ سالِمٌ وَنَظَرَ، وَانْتَظَرَ حَتّى وَقَفَتِ السَّيّاراتُ تَمامًا، ثُمَّ عَبَرَ مَعَ المُعَلِّمِ عَلِيٍّ مِنْ خُطوطِ المُشاةِ.'},
   book:'«لَا أَقْطَعُ الشَّارِعَ وَالسَّيَارَاتُ تَتَحَرَّكُ.»<small>كتاب التربية للمواطنة، الصف الثاني، ص 43</small>'
@@ -140,7 +149,7 @@ const scenes={
   async intro(){S.bus.style.transition='left 3s ease-out';void S.bus.offsetWidth;S.bus.style.left='752px';await sleep(3000)},
   q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','عِنْدَ طَرَفِ الرَّصيفِ، وَيُلَوِّحُ لِلْحافِلَةِ','خَلْفَ الخَطِّ الأَخْضَرِ'],
   good:1,
-  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,250,EDGE+12);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);return 'تَوَقَّفَتِ الحافِلَةُ فَجْأَةً! نَنْتَظِرُ خَلْفَ الخَطِّ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
+  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,250,EDGE+12);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ قُرْبَ عَجَلاتِ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ خَلْفَ الخَطِّ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
   async right(){S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='520px';await sleep(2700);return 'انْتَظَرَ سالِمٌ خَلْفَ الخَطِّ الأَخْضَرِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
  }
 };
@@ -226,7 +235,7 @@ async function runScene(key){
   const pick=await new Promise(r=>{$('chA').onclick=()=>r(0);$('chB').onclick=()=>r(1)});
   $('choices').style.display='none';$('vote').style.display='none';$('bubble').style.display='none';pupils(pick===sc.good);
   if(pick===sc.good){const t=await sc.right();stars[si]=true;drawStars(chapters[ci].list.length);await panel(true,t,sc.book);return}
-  const t=await sc.wrong();await panel(false,t);pupils();sc.setup();await sleep(60);
+  const t=await sc.wrong();await panel(false,t);freeze(false);pupils();sc.setup();await sleep(60);
   if(sc.intro&&key==='ball'){await sc.intro()}
  }
 }
@@ -245,8 +254,12 @@ let done=[false,false,false];
 // one shared class computer: every refresh starts the story fresh; only the menu button carries the stamps over its own reload
 try{localStorage.removeItem(PKEY);const v=JSON.parse(sessionStorage.getItem('salemHome'));sessionStorage.removeItem('salemHome');if(Array.isArray(v)&&v.length===3)done=v.map(Boolean)}catch(e){}
 // stations open one after another; the safe-journey card appears only when the whole story is done
-function markMenu(){document.querySelectorAll('#menu .chap').forEach(c=>{const i=+c.dataset.c;c.classList.toggle('done',done[i]);c.classList.toggle('locked',i>0&&!done[i-1])});
-  $('passbtn').style.display=done[2]?'':'none';$('menulearn').style.display=done[2]?'':'none';$('menu').classList.toggle('complete',!!done[2])}
+// the teacher's key opens every station directly, so each class session can start at its own station
+let teach=false;try{teach=sessionStorage.getItem('salemTeach')==='1';sessionStorage.removeItem('salemTeach')}catch(e){}
+function markMenu(){document.querySelectorAll('#menu .chap').forEach(c=>{const i=+c.dataset.c;c.classList.toggle('done',done[i]);c.classList.toggle('locked',!teach&&i>0&&!done[i-1])});
+  const end=done[2]||teach;$('passbtn').style.display=end?'':'none';$('menulearn').style.display=end?'':'none';$('menu').classList.toggle('complete',end);
+  const k=$('teach');k.classList.toggle('on',teach);k.textContent=teach?'🔓 المَحَطّاتُ مَفْتوحَةٌ':'🔑 لَوْحَةُ المُعَلِّمِ'}
+$('teach').onclick=()=>{teach=!teach;markMenu()};
 markMenu();
 function savePass(){markMenu()}
 function showPass(fresh){
@@ -264,7 +277,7 @@ $('passbtn').onclick=()=>showPass();
 $('passback').onclick=()=>{$('passport').style.display='none';$('menu').style.display='flex'};
 $('passreset').onclick=()=>{const r=$('passreset');if(!r.dataset.sure){r.dataset.sure='1';r.textContent='اضْغَطْ مَرَّةً أُخْرى لِلتَّأْكيدِ';return}done=[false,false,false];savePass();showPass()};
 // the menu button returns straight to the stations, not to the cover
-$('home').onclick=()=>{try{sessionStorage.setItem('salemMenu','1');sessionStorage.setItem('salemHome',JSON.stringify(done))}catch(e){}location.reload()};
+$('home').onclick=()=>{try{sessionStorage.setItem('salemMenu','1');sessionStorage.setItem('salemHome',JSON.stringify(done));if(teach)sessionStorage.setItem('salemTeach','1')}catch(e){}location.reload()};
 const pg=i=>{['p1','p2','p3'].forEach((k,j)=>$(k).style.display=(j===i?'block':'none'))};
 let toMenu=false;try{toMenu=sessionStorage.getItem('salemMenu')==='1';sessionStorage.removeItem('salemMenu')}catch(e){}
 pg(toMenu?-1:0);
