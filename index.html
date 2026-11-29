@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سالم يصل بسلام — القصة التفاعلية</title>
+<link rel="stylesheet" href="css/style.css?v=58">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <img id="bg" src="assets/images/street.jpg" alt="">
+  <div id="road"></div><div id="zebra"></div>
+  <div id="gline"></div>
+  <img id="stop" src="assets/images/stop-sign.webp" alt="">
+  <img id="car1" class="car" src="assets/images/car-silver.webp" alt="" style="left:1500px;top:585px;transform:scaleX(-1)">
+  <img id="car2" class="car" src="assets/images/car-red.webp" alt="" style="left:1500px;top:585px">
+  <img id="car3" class="car" src="assets/images/car-red.webp" alt="" style="left:1600px;top:548px;transform:scaleX(-1)">
+  <img id="bus" class="car" src="assets/images/bus-school.webp" alt="حافلة المدرسة" style="left:1500px;top:495px;height:225px">
+  <img id="teacher" class="spr" src="assets/images/teacher.webp" alt="">
+  <img id="salem" class="spr" src="assets/images/salem/look.webp" alt="">
+  <div id="ball"><img src="assets/images/ball.webp" alt="كرة سالم"></div>
+
+  <div id="top"><div id="title"></div><div id="stars"></div></div>
+  <div id="bubble"><span id="who">المعلم علي</span><span id="btext"></span></div>
+  <div id="pupils"></div>
+  <div id="cheer" aria-hidden="true"></div>
+  <div id="vote">يَقْرَأُ المُعَلِّمُ كُلَّ خِيارٍ: <i class="yes">✔</i> إِنْ كانَ آمِنًا، <i class="q">؟</i> إِنْ كانَ خَطَرًا</div>
+  <div id="choices"><div class="ch" id="chA"><b>أ</b><span></span></div><div class="ch" id="chB"><b>ب</b><span></span></div></div>
+  <div id="tap" class="btn">التالي</div>
+  <div id="story"><img class="pic" alt=""><div class="chips"><span class="when"></span><span class="where"></span></div>
+    <div class="page"><p></p><div class="btn" id="sbtn">التّالي</div></div></div>
+  <div id="hunt">
+    <img class="pic" src="assets/images/road-hunt.webp" alt="لوحة حي فيه مدرسة وبيوت وشارع وإشارات مرور وتلاميذ، بعضهم في خطر">
+    <div class="sign">المَدْرَسَةُ</div>
+    <div id="spots"></div>
+    <div id="hbar"><b>اِبْحَثْ عَنِ الخَطَرِ وَاضْغَطْ عَلَيْهِ</b><span id="hcount">0 مِنْ 4</span></div>
+    <div id="hfb"><img src="assets/images/teacher.webp" alt=""><div><h3></h3><p></p><div class="btn" id="hbtn">التالي</div></div></div>
+  </div>
+  <div id="mission"><div class="badge"><i>★</i>مُفَتِّشٌ</div><h2>مُهِمَّتُكَ يا مُفَتِّشَ الطَّريقِ</h2><p></p><div class="btn" id="mbtn">هَيّا نَبْحَثُ</div></div>
+  <div id="panel"><div id="pmark"></div><div id="ptext"></div><div id="book"></div><div class="btn" id="pbtn"></div></div>
+  <div id="home" title="القائمة"><span>☰<small>القائمة</small></span></div>
+
+  <div id="menu">
+    <div class="fig mf-salem"><img src="assets/images/cover-salem.webp" alt="سالم يرفع لافتة القصة">
+      <div class="ontext mboard"><b>سالِمٌ يَصِلُ<br>بِسَلامٍ</b></div></div>
+    <div class="fig mf-teacher"><img src="assets/images/cover-teacher.webp" alt="المعلم علي ينظر إلى سالم">
+      <div class="ontext menv">قَبْلَ أَنْ تَعْبُرَ الطَّريقْ<br>قِفْ وَانْظُرْ يا سالِمْ</div></div>
+    <div class="mbanner">هَيّا يا أَبْطالْ،<br>أَحْسِنوا الاخْتِيارْ!</div>
+    <div class="chaps">
+      <div class="chap" data-c="0" style="--c:#0f8b8d"><b class="num">1</b><div class="pic"><img src="assets/images/rules/rule6.webp" alt=""></div><div class="nm">الرَّصيفُ</div><div class="seal"><i>✔</i>تَمَّ</div></div>
+      <div class="chap" data-c="1" style="--c:#e8833a"><b class="num">2</b><div class="pic"><img src="assets/images/bus-school.webp?v=2" alt="حافلة المدرسة فيها السائق والتلاميذ"></div><div class="nm">الحافِلَةُ</div><div class="seal"><i>✔</i>تَمَّ</div></div>
+      <div class="chap" data-c="2" style="--c:#c8102e"><b class="num">3</b><div class="pic"><img src="assets/images/stop-sign.webp" alt=""></div><div class="nm">طَريقُ العَوْدَةِ</div><div class="seal"><i>✔</i>تَمَّ</div></div>
+    </div>
+    <div class="btn" id="passbtn">بِطاقَتي</div>
+    <div class="btn" id="menulearn">📜 ماذا تَعَلَّمْنا؟</div>
+  </div>
+<!-- page 1: cover -->
+<div class="pg" id="p0">
+  <img class="p0bg" src="assets/images/street-gate-open.webp" alt="شارع المدرسة وخطوط المشاة والبوابة مفتوحة">
+  <img class="p0kid" src="assets/images/pupil-back.webp" alt="تلميذ يعبر خطوط المشاة نحو بوابة المدرسة">
+  <img class="p0s" src="assets/images/salem/f0.webp" alt="سالم بحقيبته">
+  <img class="p0t" src="assets/images/teacher/idcard.webp" alt="المعلم علي ببطاقة المعلم وكتبه">
+  <div class="p0sign">🏫 مَدْرَسَةُ مَدينَةِ حَمَد الابْتِدائِيَّةُ لِلْبَنينَ</div>
+    <div class="p0q"><span class="chip">🤔 تَوَقَّعْ</span><h2>ماذا تَتَوَقَّعُ أَنْ يَكونَ عُنْوانُ قِصَّتِنا اليَوْمَ؟</h2><p>اُنْظُرْ إِلى الصّورَةِ: مَنْ هُما؟ إِلى مَنْ يَنْظُرانِ؟ ماذا يَفْعَلُ التِّلْميذُ؟</p></div>
+  <div class="sunbtn navsun"><span class="rays"></span><div class="ibtn" id="go0" style="width:330px">لِنَكْتَشِفِ العُنْوانَ</div></div>
+</div>
+<div class="pg" id="p1">
+  <div class="band">
+    <img src="assets/logos/uob.png" alt="جامعة البحرين">
+    <img class="moe" src="assets/logos/moe.png" alt="وزارة التربية والتعليم">
+    <img src="assets/logos/btc-ansari.png" alt="كلية محمد جابر الأنصاري للمعلمين">
+  </div>
+  <div class="fig fig-salem"><img src="assets/images/cover-salem.webp" alt="سالم يرفع لافتة الدرس">
+    <div class="ontext boardtx"><span>دَرْسُ اليَوْمِ</span><b>أَحْمي نَفْسي عَلى الطَّريقِ</b><small>التربية للمواطنة – الصف الثاني</small></div></div>
+  <div class="fig fig-teacher"><img src="assets/images/cover-teacher.webp" alt="المعلم علي يحمل رسالة">
+    <div class="ontext envtx"><div class="ttl">سالِمٌ يَصِلُ بِسَلامٍ</div><div class="sub">هَيّا يا أَبْطالْ،<br>أَحْسِنوا الاخْتِيارْ!</div></div></div>
+  <div class="medalwrap">
+    <div class="medal2"><span class="halo"></span><img src="assets/images/medal-cover.webp?v=2" alt="وسام بطل الطريق الآمن"><span class="gleam"></span><svg class="arc" viewBox="0 0 844 1480" aria-hidden="true"><path id="arcp" d="M 122 1168 A 312 312 0 0 0 710 1168" fill="none"/><text font-family="Tj" font-weight="800" font-size="98" fill="#7a2300" stroke="#fff4b8" stroke-width="12" stroke-linejoin="round" paint-order="stroke" direction="rtl"><textPath href="#arcp" startOffset="50%" text-anchor="middle">بَطَلُ الطَّريقِ</textPath></text></svg></div>
+    <i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i><i class="spk s4">✦</i>
+    <div class="motto2"><svg viewBox="0 0 560 146"><defs>
+      <linearGradient id="mt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e2381f"/></linearGradient>
+      <pattern id="zb" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="6" height="12" fill="#fff"/><rect x="6" width="6" height="12" fill="#2b2f38"/></pattern>
+      <clipPath id="mclip"><rect x="30" y="4" width="500" height="136" rx="22"/></clipPath>
+      <linearGradient id="msh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 46 H60 V122 H0 L18 84 Z" fill="url(#zb)" stroke="#e2381f" stroke-width="3"/>
+      <path d="M560 46 H500 V122 H560 L542 84 Z" fill="url(#zb)" stroke="#e2381f" stroke-width="3"/>
+      <rect x="30" y="4" width="500" height="136" rx="22" fill="url(#mt)" stroke="#ffd23f" stroke-width="5"/>
+      <rect x="43" y="15" width="474" height="114" rx="15" fill="#fff7e4"/>
+      <text x="280" y="62" text-anchor="middle" font-family="Tj" font-weight="800" font-size="40" fill="#b3261a">قَبْلَ أَنْ تَعْبُرَ الطَّريقْ</text>
+      <text x="280" y="112" text-anchor="middle" font-family="Tj" font-weight="800" font-size="40" fill="#6b2a06">قِفْ وَانْظُرْ يا سالِمْ</text>
+      <g clip-path="url(#mclip)"><rect class="rshine" x="0" y="0" width="60" height="146" fill="url(#msh)"/></g></svg></div>
+  </div>
+  <div class="bottom">
+    <div class="tl t1"><span class="lights"><i></i><i></i><i></i></span>إعداد: <b>علي حسين رحمة</b></div>
+    <div class="sunbtn"><span class="rays"></span><div class="ibtn" id="go1">ابدأ</div></div>
+    <div class="tl t2"><span class="lights"><i></i><i></i><i></i></span>الرقم الأكاديمي: <b>202204759</b></div>
+  </div>
+</div>
+<!-- page 2: rules -->
+<div class="pg" id="p2">
+  <div class="rhead">
+    <h2>قَواعِدُ قِصَّتِنا لِهذا اليَوْمِ</h2>
+    <p><img src="assets/images/rules/agree.webp" alt="المعلم وسالم يتصافحان اتفاقًا"><span>نَتَّفِقُ عَلَيْها قَبْلَ أَنْ نَبْدَأَ</span></p>
+  </div>
+  <div class="rules">
+    <div class="rc" style="--c:#0f8b8d;--i:0"><span class="n">1</span><img src="assets/images/rules/rule1.webp" alt="سالم يضع يده خلف أذنه ليسمع المعلم"><div class="tx">نُصْغي إِلى سُؤالِ المُعَلِّمِ عَلِيٍّ.</div></div>
+    <div class="rc" style="--c:#e8833a;--i:1"><span class="n">2</span><img src="assets/images/rules/rule2.webp" alt="سالم يفكر بين طريقين"><div class="tx">نُفَكِّرُ بِهُدوءٍ قَبْلَ أَنْ نَخْتارَ.</div></div>
+    <div class="rc" style="--c:#7b4fa8;--i:2"><span class="n">3</span><img src="assets/images/rules/rule3.webp" alt="تلاميذ جالسون بهدوء وأحدهم يرفع يده"><div class="tx">نَبْقى في أَماكِنِنا، وَلا نَصْرُخُ.</div></div>
+    <div class="rc" style="--c:#b8860b;--i:3"><span class="n">4</span><img src="assets/images/rules/rule4.webp" alt="بطاقتا صح وبطاقة خطأ"><div class="tx">نَرْضى بِاخْتِيارِ أَكْثَرِنا.</div></div>
+    <div class="rc" style="--c:#d9452b;--i:4"><span class="n">5</span><img src="assets/images/rules/rule5.webp" alt="سالم يعيد بناء البرج"><div class="tx">الخَطَأُ فُرْصَةٌ: نُعيدُ وَنَتَعَلَّمُ.</div></div>
+    <div class="rc" style="--c:#a0522d;--i:5"><span class="n">6</span><img src="assets/images/rules/rule6.webp" alt="سالم ينظر قبل عبور المشاة"><div class="tx">ما نَتَعَلَّمُهُ هُنا نَفْعَلُهُ في طَريقِنا.</div></div>
+  </div>
+  <div class="sunbtn navsun"><span class="rays"></span><div class="ibtn" id="go2">التالي</div></div>
+</div>
+<!-- page 3: how to play -->
+<div class="pg" id="p3">
+  <div class="head"><h2>رِحْلَتُنا مَعَ القِصَّةِ</h2><p>نَقْرَأُ… نَتَوَقَّعُ… نَخْتارُ</p></div>
+  <div class="hsteps">
+    <div class="hc" style="--c:#0f8b8d;--i:0"><span class="n">1</span><img src="assets/images/how/step1.webp?v=2" alt="تلميذان يشاهدان الشاشة الذكية"><div class="tx">نُشاهِدُ<br>المَشْهَدَ</div></div>
+    <div class="hc" style="--c:#e8833a;--i:1"><span class="n">2</span><img src="assets/images/how/step2.webp" alt="تلميذان يصغيان وفوقهما علامات استفهام"><div class="tx">نَسْمَعُ<br>السُّؤالَ</div></div>
+    <div class="hc" style="--c:#7b4fa8;--i:2"><span class="n">3</span><img src="assets/images/how/step3.webp?v=3" alt="تلميذان يرفعان علامة صح وعلامة سؤال"><div class="tx">نَرْفَعُ <i class="yes">✔</i> أَوْ <i class="q">؟</i><br>لِكُلِّ خِيارٍ</div></div>
+    <div class="hc" style="--c:#a0522d;--i:3"><span class="n">4</span><img src="assets/images/how/step4.webp" alt="المعلم علي يلمس الشاشة"><div class="tx">يَلْمِسُ المُعَلِّمُ<br>اخْتِيارَ أَكْثَرِنا</div></div>
+    <div class="hc" style="--c:#d9452b;--i:4"><span class="n">5</span><img src="assets/images/how/step5.webp" alt="تلميذان فرحان ونجوم ذهبية"><div class="tx">نَرى ما حَدَثَ،<br>وَنَجْمَعُ النُّجومَ</div></div>
+  </div>
+  <div class="reward">
+    <img class="kid kstar" src="assets/images/how/kid-star.webp" alt="تلميذ يحمل نجمة ذهبية">
+    <div class="tx"><b>اِجْمَعِ النُّجومْ، وَاكْسِبِ الوِسامْ!</b><br><small>وَتُخْتَمُ بِطاقَةُ رِحْلَتي الآمِنَةِ</small></div>
+    <img class="kid kmedal" src="assets/images/how/kid-medal.webp" alt="سالم يلبس وسام بطل الطريق">
+  </div>
+  <div class="sunbtn navsun"><span class="rays"></span><div class="ibtn" id="go3" style="width:300px">إلى القصة</div></div>
+</div>
+  <div id="passport">
+    <div class="card"><h2>بِطاقَةُ رِحْلَتي الآمِنَةِ</h2>
+      <div class="stns"><div class="stn" data-i="0"><div class="pic"><img src="assets/images/rules/rule6.webp" alt=""></div><div class="nm">1. الرَّصيفُ</div><div class="seal"><span>✔</span>تَمَّ</div></div><div class="stn" data-i="1"><div class="pic"><img src="assets/images/bus-school.webp?v=2" alt="حافلة المدرسة فيها السائق والتلاميذ"></div><div class="nm">2. الحافِلَةُ</div><div class="seal"><span>✔</span>تَمَّ</div></div><div class="stn" data-i="2"><div class="pic"><img src="assets/images/stop-sign.webp" alt=""></div><div class="nm">3. طَريقُ العَوْدَةِ</div><div class="seal"><span>✔</span>تَمَّ</div></div></div>
+      <div class="foot"><img class="pmedal" src="assets/images/medal-full.webp?v=2" alt="وسام بطل الطريق"><p id="passmsg"></p></div>
+    </div>
+    <div class="acts"><div class="btn" id="learnbtn">📜 ماذا تَعَلَّمْنا؟</div><div class="btn" id="passback">العودة إلى القائمة</div><div class="btn" id="passstart">🏠 صَفْحَةُ البِدايَةِ</div><div id="passreset">صَفٌّ جَديدٌ (مَسْحُ الأَخْتامِ)</div></div>
+  </div>
+  <div id="learn">
+    <div class="lv lv-q on" id="lq">
+      <img class="teach" src="assets/images/teacher/idcard.webp" alt="المعلم علي">
+      <div class="qcard"><span class="chip">🤔 فَكِّرْ وَشارِكْ</span><h1>ماذا تَعَلَّمْنا مِنْ قِصَّةِ سالِمٍ؟</h1><p>قُلْ لِزَميلِكَ شَيْئًا واحِدًا تَعَلَّمْتَهُ اليَوْمَ.</p></div>
+      <div class="rolled"></div>
+      <div class="btn" id="openscroll">لِنَفْتَحِ الوَرَقَةَ 📜</div>
+    </div>
+    <div class="lv lv-s" id="ls">
+      <div class="scroll"><div class="rod t"></div><div class="rod b"></div><div class="paper">
+        <h2>📜 ماذا تَعَلَّمْنا؟</h2>
+        <ol>
+          <li><i>🚶</i>أَمْشي عَلى الرَّصيفِ، بَعيدًا عَنِ الحافَةِ.</li>
+          <li><i>⚽</i>لا أَجْري خَلْفَ الكُرَةِ إِلى الشّارِعِ.</li>
+          <li><i>✋</i>أَقِفُ وَأَنْظُرُ قَبْلَ أَنْ أَعْبُرَ.</li>
+          <li><i>🚸</i>أَعْبُرُ مِنْ خُطوطِ المُشاةِ مَعَ الكَبيرِ.</li>
+          <li><i>🚌</i>أَنْتَظِرُ الحافِلَةَ خَلْفَ الخَطِّ.</li>
+          <li><i>🪟</i>لا أُخْرِجُ رَأْسي مِنَ النّافِذَةِ.</li>
+        </ol>
+        <div class="seal">سالِمٌ<br>وَصَلَ<br>بِسَلامٍ</div>
+      </div></div>
+      <div class="btn" id="toact">🖍️ إِلى النَّشاطِ</div>
+    </div>
+    <div class="lv lv-t" id="lt">
+      <img class="lt-t" src="assets/images/teacher/point.webp" alt="المعلم علي">
+      <div class="lt-s"><img src="assets/images/salem/f0.webp" alt="سالم المعلم الصغير"><span class="badge">🎖️ المُعَلِّمُ الصَّغيرُ</span><span class="papers">📄📄📄</span></div>
+      <div class="lt-card"><span class="chip">🎁 هَدِيَّةُ المُعَلِّمِ</span>
+        <p>أَحْسَنْتَ يا سالِمُ! فَهِمْتَ كَيْفَ تَحْمي نَفْسَكَ مِنْ مَخاطِرِ الطَّريقِ.</p>
+        <p>هَدِيَّتي لَكَ: أَنْتَ اليَوْمَ <b>«المُعَلِّمُ الصَّغيرُ»</b>!<br>ساعِدْ زُمَلاءَكَ، وَوَزِّعْ عَلَيْهِمْ وَرَقَةَ النَّشاطِ.</p></div>
+      <div class="btn" id="giveact">🖍️ وَزِّعْ وَرَقَةَ النَّشاطِ</div>
+    </div>
+    <div class="lv lv-a" id="la">
+      <div class="levels"><span class="lvb on" data-l="1">⭐</span><span class="lvb" data-l="2">⭐⭐</span><span class="lvb" data-l="3">⭐⭐⭐</span></div>
+      <div class="act on" id="a1">
+        <div class="ahead"><h2>🖍️ نَشاطٌ: أُلَوِّنُ وَأَحْمي نَفْسي <span>⭐</span></h2>
+          <div class="task">لَوِّنِ الدّائِرَةَ: <b class="g"></b> أَخْضَرُ لِلطَّريقَةِ الآمِنَةِ، <b class="r"></b> أَحْمَرُ لِلطَّريقَةِ الخاطِئَةِ.</div></div>
+        <div class="g4">
+          <div class="card" data-ok="g"><img src="assets/images/learn/safe_walk.webp" alt="سالم يمشي على الرصيف مع المعلم"><div class="circle"></div><span class="mark"></span></div>
+          <div class="card" data-ok="r"><img src="assets/images/learn/danger_ball.webp" alt="سالم يجري خلف الكرة في الشارع"><div class="circle"></div><span class="mark"></span></div>
+          <div class="card" data-ok="g"><img src="assets/images/learn/safe_cross.webp" alt="يعبران من خطوط المشاة والسيارة واقفة"><div class="circle"></div><span class="mark"></span></div>
+          <div class="card" data-ok="r"><img src="assets/images/learn/danger_bus.webp" alt="سالم على حافة الرصيف والحافلة قادمة"><div class="circle"></div><span class="mark"></span></div>
+        </div>
+        <div class="tools"><span class="pen g on" data-c="g">🖍️ أَخْضَرُ</span><span class="pen r" data-c="r">🖍️ أَحْمَرُ</span><span class="btn chk">لِنَتَأَكَّدْ ✔</span><span class="print">🖨️ اطْبَعِ الوَرَقَةَ</span></div>
+      </div>
+      <div class="act" id="a2">
+        <div class="ahead"><h2>🔗 نَشاطٌ: أَصِلُ الصّورَةَ بِالعِبارَةِ <span>⭐⭐</span></h2>
+          <div class="task">صِلْ كُلَّ صورَةٍ مِنَ العَمودِ (أ) بِالعِبارَةِ المُناسِبَةِ مِنَ العَمودِ (ب).</div></div>
+        <div class="match">
+          <div><div class="colh">العَمودُ (أ)</div>
+            <div class="mrow" data-a="walk"><img src="assets/images/learn/pic_walk.webp" alt="سالم يمشي على الرصيف مع المعلم"><span class="pt"></span></div>
+            <div class="mrow" data-a="bus"><img src="assets/images/learn/pic_busok.webp" alt="سالم ينتظر خلف الخط والحافلة قادمة"><span class="pt"></span></div>
+            <div class="mrow" data-a="cross"><img src="assets/images/learn/pic_cross.webp" alt="سالم والمعلم على خطوط المشاة"><span class="pt"></span></div></div>
+          <div><div class="colh">العَمودُ (ب)</div>
+            <div class="mrow" data-b="cross"><span class="pt"></span><div class="sent">يَعْبُرُ مِنْ خُطوطِ المُشاةِ بَعْدَ وُقوفِ السَّيّاراتِ.</div></div>
+            <div class="mrow" data-b="walk"><span class="pt"></span><div class="sent">يَمْشي عَلى الرَّصيفِ بَعيدًا عَنِ الحافَةِ.</div></div>
+            <div class="mrow" data-b="bus"><span class="pt"></span><div class="sent">يَنْتَظِرُ الحافِلَةَ خَلْفَ الخَطِّ.</div></div></div>
+          <svg class="lines" id="mlines"></svg>
+        </div>
+        <div class="tools"><span class="btn chk">لِنَتَأَكَّدْ ✔</span><span class="redo">↺ مِنْ جَديدٍ</span><span class="print">🖨️ اطْبَعِ الوَرَقَةَ</span></div>
+      </div>
+      <div class="act" id="a3">
+        <div class="ahead"><h2>✍️ نَشاطٌ: أُعَبِّرُ عَنِ الصّورَةِ <span>⭐⭐⭐</span></h2>
+          <div class="task">اُنْظُرْ إِلى الصّورَةِ، وَعَبِّرْ عَنْها بِجُمْلَةٍ أَوْ جُمْلَتَيْنِ.</div></div>
+        <div class="desc"><img src="assets/images/learn/pic_cross.webp" alt="سالم والمعلم يعبران خطوط المشاة والسيارات واقفة">
+          <div class="write"><div class="q">ماذا يَفْعَلُ سالِمٌ وَالمُعَلِّمُ؟</div>
+            <div class="ln" contenteditable="true"></div><div class="ln" contenteditable="true"></div><div class="ln" contenteditable="true"></div>
+            <div class="help">كَلِماتٌ تُساعِدُكَ: <span>يَعْبُرُ</span><span>خُطوطِ المُشاةِ</span><span>وَقَفَتِ السَّيّاراتُ</span><span>المُعَلِّمِ</span></div></div></div>
+        <div class="tools"><span class="print">🖨️ اطْبَعِ الوَرَقَةَ</span></div>
+      </div>
+      <div class="lback" id="learnback">↩ العَوْدَةُ إِلى القائِمَةِ</div><div class="lback lstart" id="learnstart">🏠 صَفْحَةُ البِدايَةِ</div>
+    </div>
+  </div>
+  <div id="end">
+    <div class="sealbar"><b>✔</b><div class="stamp"></div></div>
+    <div class="stp s1"><i class="block">1</i><img src="assets/images/salem/look.webp" alt="سالم يردد الشعار"></div>
+    <div class="say"><svg class="cloud" viewBox="0 0 360 290" preserveAspectRatio="none" aria-hidden="true"><path d="M62 52 C66 18 118 6 148 30 C170 2 232 4 248 34 C286 16 334 40 322 82 C356 98 356 150 322 162 C352 196 320 244 274 234 C262 272 202 282 178 254 C150 284 92 276 84 240 C40 250 6 212 34 180 C2 160 6 108 40 98 C26 72 36 52 62 52 Z" fill="#fffdf6" stroke="#ff8a1f" stroke-width="7" stroke-linejoin="round"/></svg><div class="rhyme"></div></div><i class="dot d1"></i><i class="dot d2"></i>
+    <div class="stp s2"><i class="block">2</i><img src="assets/images/how/end-star.webp" alt="تلميذ يحمل نجمة ذهبية"></div>
+    <div class="stp s3"><i class="block">3</i><img src="assets/images/how/end-medal.webp?v=2" alt="سالم يلبس وسام بطل الطريق"></div>
+    <div class="ecircle"><span class="rays"></span><div class="btn" id="ebtn">اِخْتِمْ<br>بِطاقَتي</div></div>
+  </div>
+</div></div>
+<script src="js/script.js?v=40"></script>
+</body>
+</html>
