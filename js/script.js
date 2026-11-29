@@ -34,7 +34,7 @@ const handSpot=()=>[S.t.offsetLeft+(S.t.offsetWidth||248)*0.8,S.t.offsetTop+172]
 function holdBall(){S.ball.classList.add('held');const step=()=>{place(S.ball,...handSpot());holdRaf=requestAnimationFrame(step)};step()}
 function dropBall(){cancelAnimationFrame(holdRaf);holdRaf=0;S.ball.classList.remove('held','pick');S.t.style.zIndex='';S.ball.style.zIndex=''}
 function pupils(ok){const box=$('pupils');box.innerHTML='';box.className=ok===undefined?'':ok?'all':'one';if(ok===undefined)return;
-  for(let i=0;i<(ok?6:1);i++){const m=document.createElement('img');m.src='assets/images/kid-'+(ok?'yes':'unsure')+'.webp';m.alt=ok?'تلميذ يرفع علامة صح':'تلميذ يفكر حائرًا: لنفكر مرة أخرى';m.style.animationDelay=(i*.18)+'s';box.appendChild(m)}}
+  for(let i=0;i<(ok?6:1);i++){const m=document.createElement('img');m.src='assets/images/kid-'+(ok?'yes':'no')+'.webp?v=2';m.alt=ok?'تلميذ يرفع علامة صح':'تلميذ يرفع علامة خطأ';m.style.animationDelay=(i*.18)+'s';box.appendChild(m)}}
 function freeze(on=true){$('stage').classList.toggle('freeze',on)}
 function hideUI(){$('stage').classList.remove('busq','crossq','freeze');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
 function stepAside(maxRight){let left=parseFloat(S.t.style.left);const w=S.t.offsetWidth||279;
@@ -306,7 +306,7 @@ $('go0').onclick=()=>{const p=$('p0');p.classList.add('out');$('p1').classList.a
  document.querySelectorAll('#a1 .pen').forEach(p=>p.onclick=()=>{pen=p.dataset.c;document.querySelectorAll('#a1 .pen').forEach(x=>x.classList.toggle('on',x===p))});
  document.querySelectorAll('#a1 .card').forEach(c=>c.onclick=()=>{const k=c.querySelector('.circle');k.classList.remove('g','r');k.classList.add(pen);c.querySelector('.mark').className='mark'});
  $('a1').querySelector('.chk').onclick=()=>{let all=true;document.querySelectorAll('#a1 .card').forEach(c=>{const k=c.querySelector('.circle'),m=c.querySelector('.mark'),ok=k.classList.contains(c.dataset.ok);
-   if(!ok)all=false;m.className='mark '+(ok?'yes':'no');m.textContent=ok?'✔':'؟'});try{all?(cheer(CHEERS[cheerI++%CHEERS.length])):SOUND.soft()}catch(e){}};
+   if(!ok)all=false;m.className='mark '+(ok?'yes':'no');m.textContent=ok?'✔':'✖'});try{all?(cheer(CHEERS[cheerI++%CHEERS.length])):SOUND.soft()}catch(e){}};
  // two stars: join each picture to its sentence
  const svg=$('mlines'),links={};let pick=null;
  function pt(el){const r=el.getBoundingClientRect(),b=svg.getBoundingClientRect(),s=b.width/svg.clientWidth||1;return[(r.left+r.width/2-b.left)/s,(r.top+r.height/2-b.top)/s]}

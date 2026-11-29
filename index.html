@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سالم يصل بسلام — القصة التفاعلية</title>
-<link rel="stylesheet" href="css/style.css?v=59">
+<link rel="stylesheet" href="css/style.css?v=60">
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -24,7 +24,7 @@
   <div id="bubble"><span id="who">المعلم علي</span><span id="btext"></span></div>
   <div id="pupils"></div>
   <div id="cheer" aria-hidden="true"></div>
-  <div id="vote">يَقْرَأُ المُعَلِّمُ كُلَّ خِيارٍ: <i class="yes">✔</i> إِنْ كانَ آمِنًا، <i class="q">؟</i> إِنْ كانَ خَطَرًا</div>
+  <div id="vote">يَقْرَأُ المُعَلِّمُ كُلَّ خِيارٍ: <i class="yes">✔</i> إِنْ كانَ آمِنًا، <i class="q">✖</i> إِنْ كانَ خَطَرًا</div>
   <div id="choices"><div class="ch" id="chA"><b>أ</b><span></span></div><div class="ch" id="chB"><b>ب</b><span></span></div></div>
   <div id="tap" class="btn">التالي</div>
   <div id="story"><img class="pic" alt=""><div class="chips"><span class="when"></span><span class="where"></span></div>
@@ -107,7 +107,7 @@
     <div class="rc" style="--c:#0f8b8d;--i:0"><span class="n">1</span><img src="assets/images/rules/rule1.webp" alt="سالم يضع يده خلف أذنه ليسمع المعلم"><div class="tx">نُصْغي إِلى سُؤالِ المُعَلِّمِ عَلِيٍّ.</div></div>
     <div class="rc" style="--c:#e8833a;--i:1"><span class="n">2</span><img src="assets/images/rules/rule2.webp" alt="سالم يفكر بين طريقين"><div class="tx">نُفَكِّرُ بِهُدوءٍ قَبْلَ أَنْ نَخْتارَ.</div></div>
     <div class="rc" style="--c:#7b4fa8;--i:2"><span class="n">3</span><img src="assets/images/rules/rule3.webp" alt="تلاميذ جالسون بهدوء وأحدهم يرفع يده"><div class="tx">نَبْقى في أَماكِنِنا، وَلا نَصْرُخُ.</div></div>
-    <div class="rc" style="--c:#b8860b;--i:3"><span class="n">4</span><img src="assets/images/rules/rule4.webp" alt="بطاقتا صح وبطاقة خطأ"><div class="tx">نَرْضى بِاخْتِيارِ أَكْثَرِنا.</div></div>
+    <div class="rc" style="--c:#b8860b;--i:3"><span class="n">4</span><img src="assets/images/rules/rule4.webp?v=2" alt="بطاقتا صح وبطاقة خطأ"><div class="tx">نَرْضى بِاخْتِيارِ أَكْثَرِنا.</div></div>
     <div class="rc" style="--c:#d9452b;--i:4"><span class="n">5</span><img src="assets/images/rules/rule5.webp" alt="سالم يعيد بناء البرج"><div class="tx">الخَطَأُ فُرْصَةٌ: نُعيدُ وَنَتَعَلَّمُ.</div></div>
     <div class="rc" style="--c:#a0522d;--i:5"><span class="n">6</span><img src="assets/images/rules/rule6.webp" alt="سالم ينظر قبل عبور المشاة"><div class="tx">ما نَتَعَلَّمُهُ هُنا نَفْعَلُهُ في طَريقِنا.</div></div>
   </div>
@@ -119,7 +119,7 @@
   <div class="hsteps">
     <div class="hc" style="--c:#0f8b8d;--i:0"><span class="n">1</span><img src="assets/images/how/step1.webp?v=2" alt="تلميذان يشاهدان الشاشة الذكية"><div class="tx">نُشاهِدُ<br>المَشْهَدَ</div></div>
     <div class="hc" style="--c:#e8833a;--i:1"><span class="n">2</span><img src="assets/images/how/step2.webp" alt="تلميذان يصغيان وفوقهما علامات استفهام"><div class="tx">نَسْمَعُ<br>السُّؤالَ</div></div>
-    <div class="hc" style="--c:#7b4fa8;--i:2"><span class="n">3</span><img src="assets/images/how/step3.webp?v=3" alt="تلميذان يرفعان علامة صح وعلامة سؤال"><div class="tx">نَرْفَعُ <i class="yes">✔</i> أَوْ <i class="q">؟</i><br>لِكُلِّ خِيارٍ</div></div>
+    <div class="hc" style="--c:#7b4fa8;--i:2"><span class="n">3</span><img src="assets/images/how/step3.webp?v=4" alt="تلميذان يرفعان علامة صح وعلامة خطأ"><div class="tx">نَرْفَعُ <i class="yes">✔</i> أَوْ <i class="q">✖</i><br>لِكُلِّ خِيارٍ</div></div>
     <div class="hc" style="--c:#a0522d;--i:3"><span class="n">4</span><img src="assets/images/how/step4.webp" alt="المعلم علي يلمس الشاشة"><div class="tx">يَلْمِسُ المُعَلِّمُ<br>اخْتِيارَ أَكْثَرِنا</div></div>
     <div class="hc" style="--c:#d9452b;--i:4"><span class="n">5</span><img src="assets/images/how/step5.webp" alt="تلميذان فرحان ونجوم ذهبية"><div class="tx">نَرى ما حَدَثَ،<br>وَنَجْمَعُ النُّجومَ</div></div>
   </div>
@@ -217,6 +217,6 @@
     <div class="ecircle"><span class="rays"></span><div class="btn" id="ebtn">اِخْتِمْ<br>بِطاقَتي</div></div>
   </div>
 </div></div>
-<script src="js/script.js?v=42"></script>
+<script src="js/script.js?v=43"></script>
 </body>
 </html>

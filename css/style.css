@@ -467,8 +467,8 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #stage.busq #vote{font-size:28px;bottom:168px;padding:4px 18px}
 #stage.busq #vote i{width:40px;height:40px;font-size:24px}
 
-/* unsure pupil: thinking pose with a question cloud */
-#pupils.one img{height:400px;margin-left:30px}
+/* pupil holding the red X sign */
+#pupils.one img{height:260px;margin-left:40px}
 
 /* ===== station three: find the dangers in one painting ===== */
 #hunt{position:absolute;inset:0;z-index:16;display:none;cursor:pointer}
@@ -476,7 +476,7 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #hunt .sign{position:absolute;left:86px;top:76px;width:100px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#1f4e9a;transform:rotate(-2deg)}
 #spots .spot{position:absolute;border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer}
 #spots .spot.bad{border:7px solid #e01b1b;box-shadow:0 0 0 4px #fff,0 0 22px 6px #ff3b3baa;animation:ring .5s cubic-bezier(.3,1.6,.5,1)}
-#spots .spot.bad::after{content:'؟';position:absolute;right:-14px;top:-14px;width:38px;height:38px;border-radius:50%;background:#e01b1b;color:#fff;border:3px solid #fff;font:800 22px/32px Tahoma,sans-serif;text-align:center}
+#spots .spot.bad::after{content:'✖';position:absolute;right:-14px;top:-14px;width:38px;height:38px;border-radius:50%;background:#e01b1b;color:#fff;border:3px solid #fff;font:800 22px/32px Tahoma,sans-serif;text-align:center}
 #spots .spot.ok{border:7px solid #1e9e3e;box-shadow:0 0 0 4px #fff,0 0 20px 6px #3bd16aaa;animation:ring .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes ring{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 #hbar{position:absolute;z-index:3;left:50%;translate:-50% 0;top:84px;display:none;align-items:center;gap:16px;background:#fffdf5;border:4px solid #1f3864;border-radius:40px;padding:6px 10px 6px 26px;color:#1f3864;font-size:28px;box-shadow:0 6px 16px #0005;white-space:nowrap;cursor:default}
@@ -523,10 +523,10 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #story.guess .page p{font-size:36px;color:#b3122e;font-weight:700}
 #story .page p small{display:block;margin-top:8px;font-size:24px;color:#1f3864;font-weight:400}
 
-/* one meaning everywhere: green circle ✔ = safe, orange circle ؟ = danger, think again */
-#vote i.q,.hc .tx i.q{background:#f07814}
-#spots .spot.bad{border-color:#f07814;box-shadow:0 0 0 4px #fff,0 0 22px 6px #ff9a3caa}
-#spots .spot.bad::after{background:#f07814;font-size:26px}
+/* one meaning everywhere: green circle ✔ = safe, red circle ✖ = danger */
+#vote i.q,.hc .tx i.q{background:#d62828}
+#spots .spot.bad{border-color:#d62828;box-shadow:0 0 0 4px #fff,0 0 22px 6px #ff3b3baa}
+#spots .spot.bad::after{background:#d62828;font-size:22px}
 .hc .tx i{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;margin:0 3px;border-radius:50%;font-style:normal;font-family:Tahoma,sans-serif;color:#fff;vertical-align:middle;font-size:.95em}
 .hc .tx i.yes{background:#1e9e3e}
 #hfb.bad{border-color:#f07814}#hfb.bad h3{color:#d9620c}
@@ -642,7 +642,7 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #learn .card img{height:222px;width:auto;max-width:430px;object-fit:contain;flex:none;margin:0 auto}
 #learn .circle{margin:0 auto;width:84px;height:84px;flex:none;border-radius:50%;border:5px solid #1f3864;background:#fff;transition:background .2s}
 #learn .mark{position:absolute;top:-14px;left:-14px;width:46px;height:46px;border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;font:800 28px Tahoma,sans-serif;border:3px solid #fff}
-#learn .mark.yes{display:flex;background:#1e9e3e}#learn .mark.no{display:flex;background:#f07814}
+#learn .mark.yes{display:flex;background:#1e9e3e}#learn .mark.no{display:flex;background:#d62828}
 #learn .tools{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:18px;align-items:center}
 #learn .tools .btn{position:static}
 #learn .pen{font-size:26px;padding:6px 22px;border-radius:20px;border:4px solid #fff;color:#fff;box-shadow:0 4px 0 #0003;cursor:pointer}

@@ -7,7 +7,7 @@
 <style>
 @font-face{font-family:Tj;font-weight:700;src:url(assets/fonts/tajawal-700.woff2) format('woff2')}
 @font-face{font-family:Tj;font-weight:800;src:url(assets/fonts/tajawal-800.woff2) format('woff2')}
-:root{--ink:#1f3b4d;--green:#1f8a4c;--orange:#e8833a;--paper:#fffaf0}
+:root{--ink:#1f3b4d;--green:#1f8a4c;--orange:#d62828;--paper:#fffaf0}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1f3b4d;overflow:hidden;font-family:Tj,'Segoe UI',Tahoma,sans-serif;color:var(--ink)}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;border-radius:18px;overflow:hidden;
@@ -25,7 +25,7 @@ header p{margin:0;font-size:24px;font-weight:700}
 .bin .pile img{position:absolute;width:118px;height:82px;object-fit:cover;border:3px solid #fff;border-radius:10px;box-shadow:0 3px 6px #0003}
 #safe{right:36px;border-color:var(--green);background:#e8f7ee;color:var(--green)}
 #safe .ic{background:var(--green)}
-#danger{left:36px;border-color:var(--orange);background:#fff2e6;color:#c2621e}
+#danger{left:36px;border-color:var(--orange);background:#fdecec;color:#b3122e}
 #danger .ic{background:var(--orange)}
 .bin.hot{transform:scale(1.05);border-style:solid}
 /* the card in the middle */
@@ -38,7 +38,7 @@ header p{margin:0;font-size:24px;font-weight:700}
 #fb{position:absolute;left:330px;right:330px;bottom:22px;min-height:120px;background:#fff;border-radius:22px;border:5px solid;padding:10px 18px;text-align:center;display:none;z-index:6;box-shadow:0 8px 20px #0003}
 #fb.ok{border-color:var(--green)}#fb.no{border-color:var(--orange)}
 #fb h2{margin:0;font-size:32px;font-weight:800}
-#fb.ok h2{color:var(--green)}#fb.no h2{color:#c2621e}
+#fb.ok h2{color:var(--green)}#fb.no h2{color:#b3122e}
 #fb p{margin:2px 0 6px;font-size:25px;font-weight:700;line-height:1.5}
 .btn{display:inline-block;font-family:inherit;font-size:24px;font-weight:800;padding:4px 26px;border-radius:14px;border:none;color:#fff;background:var(--ink);cursor:pointer;margin:0 6px}
 .btn.g{background:var(--green)}
@@ -60,7 +60,7 @@ header p{margin:0;font-size:24px;font-weight:700}
  <div id="count">الصّورَةُ 1 مِنْ 8</div>
  <a id="home" href="index.html">↩ القِصَّةُ</a>
  <div class="bin" id="safe" data-ok="1"><div class="ic">✔</div><b>آمِنٌ</b><div class="pile"></div></div>
- <div class="bin" id="danger" data-ok="0"><div class="ic">؟</div><b>خَطَرٌ</b><div class="pile"></div></div>
+ <div class="bin" id="danger" data-ok="0"><div class="ic">✖</div><b>خَطَرٌ</b><div class="pile"></div></div>
  <div id="card"><img alt=""><div class="cap"></div></div>
  <div id="hand">👆 اِسْحَبْ أَوِ اضْغَطْ عَلى السَّلَّةِ</div>
  <div id="fb"><h2></h2><p></p><div class="acts"></div></div>
@@ -118,7 +118,7 @@ function drop(bin){const c=order[idx];busy=true;
     $('fb').querySelector('p').textContent=c.why;$('fb').querySelector('.acts').innerHTML='';const b=document.createElement('button');b.type='button';b.className='btn g';b.textContent=idx<order.length-1?'الصّورَةُ التّالِيَةُ':'النَّتيجَةُ';b.onclick=next;$('fb').querySelector('.acts').appendChild(b)}]]);
  }else{
   SND.soft();bin.classList.add('shake');setTimeout(()=>bin.classList.remove('shake'),500);place(...HOME);
-  feedback('no','؟ '+HINTS[hi++%HINTS.length],c.hint,[['نُحاوِلُ مَرَّةً أُخْرى',()=>{$('fb').style.display='none';busy=false}]]);
+  feedback('no','✖ '+HINTS[hi++%HINTS.length],c.hint,[['نُحاوِلُ مَرَّةً أُخْرى',()=>{$('fb').style.display='none';busy=false}]]);
  }}
 function next(){idx++;if(idx<order.length)show();else{$('fb').style.display='none';SND.win();$('end').style.display='flex'}}
 $('again').onclick=start;
