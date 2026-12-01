@@ -24,10 +24,8 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .card0 img{height:180px}
 .card0 label{display:block;font-size:24px;font-weight:800;margin:10px 0 6px}
 .card0 input{font-family:inherit;font-size:26px;width:100%;max-width:380px;text-align:center;padding:8px;border:4px solid var(--ink);border-radius:16px}
-/* scenes */
+/* level 1: single scenes */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pairs{display:grid;gap:18px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#ffffff80;border:3px dashed #9fb7c4;border-radius:22px;padding:10px}
 .sc{background:#fff;border-radius:20px;border:4px solid #fff;box-shadow:0 5px 14px #0002;padding:8px;display:flex;flex-direction:column;gap:8px}
 .sc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#eee}
 .sc .n{font-size:20px;font-weight:800;text-align:center}
@@ -35,7 +33,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .ans button{flex:1;font-family:inherit;font-size:clamp(20px,2.6vw,26px);font-weight:800;padding:8px 4px;border-radius:16px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:56px}
 .ans button[data-v="g"].on{background:var(--green);border-color:var(--green);color:#fff}
 .ans button[data-v="r"].on{background:var(--red);border-color:var(--red);color:#fff}
-/* level 3 */
+/* levels 2 and 3: one busy scene with numbered children */
 .big{position:relative;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 6px 18px #0003}
 .big img{width:100%;display:block}
 .pin{position:absolute;translate:-50% -50%;width:clamp(30px,4.2vw,46px);height:clamp(30px,4.2vw,46px);border-radius:50%;background:var(--ink);color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(16px,2.4vw,24px);box-shadow:0 3px 8px #0006}
@@ -44,6 +42,17 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .row{background:#fff;border-radius:16px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 8px #0002}
 .row b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
 .row .ans{flex:1}.row .ans button{min-height:48px;font-size:22px}
+/* level 3: phrase bank and blanks */
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#ffffffd9;border:3px dashed #c9a24a;border-radius:20px;padding:12px;margin-top:14px;min-height:70px}
+.chip{font-family:inherit;font-size:clamp(18px,2.4vw,23px);font-weight:800;background:#fff8e6;color:var(--ink);border:3px solid #c9a24a;border-radius:14px;padding:8px 14px;cursor:grab;touch-action:none;user-select:none;box-shadow:0 3px 0 #c9a24a66}
+.chip.sel{background:#ffe08a;outline:4px solid var(--sun)}
+.chip.drag{position:fixed;z-index:50;pointer-events:none;opacity:.9;transform:rotate(-2deg) scale(1.04);box-shadow:0 10px 20px #0004}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.slot{background:#fff;border-radius:16px;padding:8px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 8px #0002}
+.slot b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.slot .gap{flex:1;min-height:52px;border:3px dashed #9fb7c4;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:4px;color:#9aa6ae;font-size:18px}
+.slot .gap.hot{border-color:var(--sun);background:#fff8e6}
+.slot .gap .chip{cursor:pointer;box-shadow:none}
 /* bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;background:#ffffffe8;backdrop-filter:blur(4px);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;box-shadow:0 -4px 14px #0002}
 .btn{font-family:inherit;font-size:clamp(22px,3vw,28px);font-weight:800;padding:10px 34px;border-radius:18px;border:none;color:#fff;background:linear-gradient(180deg,#ffd21f,#ff7d12 50%,#d92a14);box-shadow:0 5px 0 #b02a12;cursor:pointer}
@@ -58,7 +67,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .res th{background:#f3f8fb}
 .ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
 .note{font-size:20px;color:#55606b}
-@media (max-width:640px){.grid,.pair{grid-template-columns:1fr}.rows{grid-template-columns:1fr}}
+@media (max-width:640px){.grid,.slots{grid-template-columns:1fr}.rows{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -73,24 +82,26 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
    <input id="nm" autocomplete="off">
   </div>
  </section>
- <!-- level 1 -->
+ <!-- level 1: four separate scenes -->
  <section class="view" id="v1">
   <div class="top"><span class="lvtag">المُسْتَوى الأَوَّلُ ⭐</span><span class="who"></span></div>
   <div class="task">مَيِّزِ المَواقِفَ الخَطِرَةَ مِنَ المَواقِفِ الآمِنَةِ في المَشاهِدِ: اِخْتَرْ <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
   <div class="grid" id="g1"></div>
  </section>
- <!-- level 2 -->
+ <!-- level 2: the market scene, six children -->
  <section class="view" id="v2">
   <div class="top"><span class="lvtag">المُسْتَوى الثّاني ⭐⭐</span><span class="who"></span></div>
-  <div class="task">كُلُّ صورَتَيْنِ مُتَشابِهَتانِ، وَبَيْنَهُما فَرْقٌ واحِدٌ. اُنْظُرْ جَيِّدًا، وَمَيِّزِ الآمِنَ <b class="tg">✔</b> مِنَ الخَطِرِ <b class="tr">✖</b>.</div>
-  <div class="pairs" id="g2"></div>
+  <div class="task">في الصّورَةِ سِتَّةُ أَطْفالٍ. مَيِّزْ كُلَّ طِفْلٍ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
+  <div class="big"><img src="assets/images/assess/l3_market.webp" alt="مدخل السوق والحديقة وفيه ستة أطفال"><div id="pins2"></div></div>
+  <div class="rows" id="g2"></div>
  </section>
- <!-- level 3 -->
+ <!-- level 3: the school gate, drag the right description to each child -->
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
-  <div class="task">في الصّورَةِ سِتَّةُ أَطْفالٍ. مَيِّزْ كُلَّ طِفْلٍ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
-  <div class="big"><img src="assets/images/assess/l3_market.webp" alt="مدخل السوق والحديقة وفيه ستة أطفال"><div id="pins"></div></div>
-  <div class="rows" id="g3"></div>
+  <div class="task">اُنْظُرْ إِلى الأَطْفالِ السِّتَّةِ، وَاسْحَبْ إِلى كُلِّ فَراغٍ العِبارَةَ الَّتي تَصِفُ تَصَرُّفَهُ: آمِنٌ أَمْ خَطِرٌ؟<br>اِنْتَبِهْ: عِبارَتانِ لا تَصِفانِ أَحَدًا في الصّورَةِ.</div>
+  <div class="big"><img src="assets/images/assess/l3_gate.webp" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
+  <div class="bank" id="bank"></div>
+  <div class="slots" id="g3"></div>
  </section>
  <!-- result -->
  <section class="view" id="v4">
@@ -107,11 +118,20 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 <script>
 const $=id=>document.getElementById(id);
 const IMG='assets/images/assess/';
-// ok: 'g' safe, 'r' danger
+// level 1 — ok: 'g' safe, 'r' danger
 const L1=[{f:'l1_seatbelt',ok:'g'},{f:'l1_helmet',ok:'g'},{f:'l1_football',ok:'r'},{f:'l1_parked',ok:'r'}];
-const L2=[[{f:'l2_light_green',ok:'g'},{f:'l2_light_red',ok:'r'}],[{f:'l2_park_hand',ok:'g'},{f:'l2_park_alone',ok:'r'}],[{f:'l2_reverse_far',ok:'g'},{f:'l2_reverse_behind',ok:'r'}]];
-// level 3: the six children, position on the picture in percent (x from the left, y from the top)
-const L3=[{x:8,y:44,ok:'r'},{x:24,y:36,ok:'g'},{x:43,y:46,ok:'r'},{x:56,y:35,ok:'g'},{x:74,y:34,ok:'r'},{x:91,y:30,ok:'g'}];
+// level 2 — the market scene: each child's place on the picture in percent (x from the left, y from the top)
+const L2=[{x:8,y:44,ok:'r'},{x:24,y:36,ok:'g'},{x:43,y:46,ok:'r'},{x:56,y:35,ok:'g'},{x:74,y:34,ok:'r'},{x:91,y:30,ok:'g'}];
+// level 3 — the school gate: each child, where he stands, and the phrase that describes him
+const L3=[
+ {x:8,y:46,p:'يَعْبُرُ وَالإِشارَةُ حَمْراءُ'},
+ {x:20.5,y:41,p:'يَنْتَظِرُ مُمْسِكًا يَدَ أُمِّهِ'},
+ {x:38,y:44,p:'يَلْعَبُ بِالكُرَةِ قُرْبَ السَّيّاراتِ'},
+ {x:55,y:45,p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ'},
+ {x:77.5,y:48,p:'يَمْشي في الشّارِعِ وَعَيْنُهُ عَلى الجِهازِ'},
+ {x:89,y:34,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ'}];
+// two phrases that describe nobody in the picture
+const EXTRA=['يَرْكَبُ الدَّرّاجَةَ وَعَلى رَأْسِهِ الخوذَةُ','يُخْرِجُ رَأْسَهُ مِنْ نافِذَةِ الحافِلَةِ'];
 const NEED=[3,5,5],TOTAL=[4,6,6];
 let lv=0,name='';const ans=[[],[],[]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -120,13 +140,34 @@ function answerBox(set,i){const d=document.createElement('div');d.className='ans
   b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set[i].pick=v;if(set[i].pin)set[i].pin.className='pin '+v;check()};d.appendChild(b)});return d}
 function scene(set,i,label){const s=document.createElement('div');s.className='sc';
  s.innerHTML=`<div class="n">${label}</div><img alt="مشهد ${label}" src="${IMG+set[i].f}.webp">`;s.appendChild(answerBox(set,i));return s}
+function pins(box,list){box.innerHTML='';list.forEach((x,i)=>{const p=document.createElement('div');p.className='pin';p.textContent=i+1;p.style.left=x.x+'%';p.style.top=x.y+'%';box.appendChild(p);x.pin=p})}
+// level 3: a phrase moves by dragging it onto a blank, or by tapping it and then tapping the blank
+let sel=null;
+function chip(text){const c=document.createElement('div');c.className='chip';c.textContent=text;c.dataset.p=text;
+ c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let moved=false,ghost=null,hot=null;
+  const move=ev=>{if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<8)return;
+   if(!moved){moved=true;ghost=c.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';document.body.appendChild(ghost);c.style.opacity=.35}
+   ghost.style.left=(ev.clientX-dx)+'px';ghost.style.top=(ev.clientY-dy)+'px';
+   const g=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.gap');if(hot&&hot!==g)hot.classList.remove('hot');hot=g;if(g)g.classList.add('hot')};
+  const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);
+   if(moved){ghost.remove();c.style.opacity='';if(hot){hot.classList.remove('hot');place(c,hot)}else if(document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.bank'))toBank(c)}
+   else tap(c)};
+  addEventListener('pointermove',move);addEventListener('pointerup',up)})
+ return c}
+function tap(c){if(c.parentElement.classList.contains('gap')&&!sel){toBank(c);return}
+ if(sel===c){c.classList.remove('sel');sel=null;return}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')}
+function place(c,gap){c.classList.remove('sel');sel=null;const from=c.parentElement,old=gap.querySelector('.chip');if(old===c)return;if(old)toBank(old,true);gap.textContent='';gap.appendChild(c);
+ if(from.classList.contains('gap')&&!from.querySelector('.chip'))from.textContent='اِسْحَبْ هُنا';sync()}
+function toBank(c,quiet){c.classList.remove('sel');const from=c.parentElement;$('bank').appendChild(c);if(from.classList.contains('gap')&&!from.querySelector('.chip'))from.textContent='اِسْحَبْ هُنا';if(!quiet)sync()}
+function sync(){ans[2].forEach(x=>{const c=x.gap.querySelector('.chip');x.pick=c?c.dataset.p:null});check()}
 function build(){
  ans[0]=shuffle(L1.map(x=>({...x})));const g1=$('g1');g1.innerHTML='';ans[0].forEach((x,i)=>g1.appendChild(scene(ans[0],i,'المَشْهَدُ '+(i+1))));
- ans[1]=[];const g2=$('g2');g2.innerHTML='';shuffle(L2.map(p=>shuffle(p.map(x=>({...x}))))).forEach(p=>{const box=document.createElement('div');box.className='pair';
-  p.forEach(x=>{ans[1].push(x);box.appendChild(scene(ans[1],ans[1].length-1,'المَشْهَدُ '+ans[1].length))});g2.appendChild(box)});
- ans[2]=L3.map(x=>({...x}));const g3=$('g3'),pins=$('pins');g3.innerHTML='';pins.innerHTML='';
- ans[2].forEach((x,i)=>{const p=document.createElement('div');p.className='pin';p.textContent=i+1;p.style.left=x.x+'%';p.style.top=x.y+'%';pins.appendChild(p);x.pin=p;
-  const r=document.createElement('div');r.className='row';r.innerHTML=`<b>${i+1}</b>`;r.appendChild(answerBox(ans[2],i));g3.appendChild(r)})}
+ ans[1]=L2.map(x=>({...x}));pins($('pins2'),ans[1]);const g2=$('g2');g2.innerHTML='';
+ ans[1].forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b>${i+1}</b>`;r.appendChild(answerBox(ans[1],i));g2.appendChild(r)});
+ ans[2]=L3.map(x=>({...x,ok:x.p}));pins($('pins3'),ans[2]);const g3=$('g3'),bank=$('bank');g3.innerHTML='';bank.innerHTML='';sel=null;
+ ans[2].forEach((x,i)=>{const s=document.createElement('div');s.className='slot';s.innerHTML=`<b>${i+1}</b><div class="gap">اِسْحَبْ هُنا</div>`;
+  const gap=s.querySelector('.gap');gap.onclick=e=>{if(sel&&!e.target.closest('.chip'))place(sel,gap)};x.gap=gap;g3.appendChild(s)});
+ shuffle(L3.map(x=>x.p).concat(EXTRA)).forEach(p=>bank.appendChild(chip(p)))}
 function show(n){document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));scrollTo(0,0);lv=n;
  document.querySelectorAll('.who').forEach(w=>w.textContent='👦 '+name);$('next').style.display=n===4?'none':'';$('next').textContent=n===0?'اِبْدَأْ':n===3?'اِنْتَهَيْتُ ✔':'المُسْتَوى التّالي';check()}
 function check(){let ready,left=0;
