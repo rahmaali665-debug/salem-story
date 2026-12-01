@@ -147,9 +147,9 @@ const scenes={
  bus:{
   setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';$('bstop').style.display='flex';const g=$('gline');g.style.display='block';g.style.left='110px';g.style.top='484px';g.style.width='600px';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.top='495px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
   async intro(){S.bus.style.transition='left 3s ease-out';void S.bus.offsetWidth;S.bus.style.left='752px';await sleep(3000)},
-  q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','عِنْدَ طَرَفِ الرَّصيفِ، وَيُلَوِّحُ لِلْحافِلَةِ','خَلْفَ الخَطِّ الأَخْضَرِ'],
+  q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','يَرْكُضُ إِلى الشّارِعِ، وَيُلَوِّحُ لِلسّائِقِ لِيَقِفَ','خَلْفَ الخَطِّ الأَخْضَرِ'],
   good:1,
-  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,250,EDGE+12);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ قُرْبَ عَجَلاتِ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ خَلْفَ الخَطِّ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
+  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,270,ROADY-20);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ في الشّارِعِ أَمامَ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ خَلْفَ الخَطِّ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
   async right(){S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='520px';await sleep(2700);return 'انْتَظَرَ سالِمٌ خَلْفَ الخَطِّ الأَخْضَرِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
  }
 };

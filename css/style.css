@@ -21,10 +21,10 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #gline{position:absolute;height:12px;border-radius:6px;background:#2fbf4a;box-shadow:0 0 0 3px #fff8;display:none}
 #stop{position:absolute;display:none;width:70px}
 /* bus stop sign: the marked place where pupils wait for the school bus */
-#bstop{position:absolute;left:26px;top:228px;width:120px;height:262px;display:none;flex-direction:column;align-items:center}
-#bstop .pan{width:120px;background:#1f5fb4;border:5px solid #fff;border-radius:16px;box-shadow:0 4px 10px #0005;padding:6px 4px 8px;text-align:center}
-#bstop svg{width:78px;display:block;margin:0 auto}
-#bstop b{display:block;color:#fff;font:800 19px/1.25 Tj,Tahoma,sans-serif;margin-top:2px}
+#bstop{position:absolute;left:600px;top:262px;width:150px;height:228px;display:none;flex-direction:column;align-items:center}
+#bstop .pan{width:150px;box-sizing:border-box;background:#fff;border:4px solid #1b1b1b;border-radius:14px;box-shadow:0 4px 10px #0004;padding:6px 6px 8px;text-align:center}
+#bstop .pan img{width:128px;display:block;margin:0 auto}
+#bstop b{display:block;color:#111;font:800 20px/1.25 Tj,Tahoma,sans-serif;margin-top:2px}
 #bstop .pole{flex:1;width:10px;background:linear-gradient(90deg,#8c98a3,#dfe5ea,#8c98a3);border-radius:0 0 4px 4px}
 /* UI */
 #top{position:absolute;top:14px;right:18px;left:18px;display:flex;justify-content:space-between;align-items:center;z-index:20;pointer-events:none}
@@ -739,5 +739,5 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #menu #teach{position:absolute;z-index:3;left:18px;bottom:14px;font-size:20px;font-weight:700;color:#28536b;background:rgba(255,255,255,.75);border:2px dashed #9fb7c4;border-radius:14px;padding:4px 14px;cursor:pointer;user-select:none}
 #menu #teach.on{color:#0f6b3a;border-color:#2e9b5b;border-style:solid;background:#e9f8ef}
 /* wrong answer: the scene freezes and the class thinks what could have happened */
-#stage.freeze #bg,#stage.freeze #car1,#stage.freeze #car2,#stage.freeze #car3,#stage.freeze #bus,#stage.freeze #salem,#stage.freeze #teacher,#stage.freeze #ball,#stage.freeze #zebra{filter:grayscale(.85) brightness(.92)}
+#stage.freeze #bg,#stage.freeze #car1,#stage.freeze #car2,#stage.freeze #car3,#stage.freeze #bus,#stage.freeze #salem,#stage.freeze #teacher,#stage.freeze #ball,#stage.freeze #zebra,#stage.freeze #bstop{filter:grayscale(.85) brightness(.92)}
 #stage.freeze::after{content:'⏸';position:absolute;left:28px;top:96px;font-size:64px;z-index:4;opacity:.85}
