@@ -45,14 +45,15 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 /* level 3: phrase bank and blanks */
 .bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#ffffffd9;border:3px dashed #c9a24a;border-radius:20px;padding:12px;margin-top:14px;min-height:70px}
 .chip{font-family:inherit;font-size:clamp(18px,2.4vw,23px);font-weight:800;background:#fff8e6;color:var(--ink);border:3px solid #c9a24a;border-radius:14px;padding:8px 14px;cursor:grab;touch-action:none;user-select:none;box-shadow:0 3px 0 #c9a24a66}
-.chip.sel{background:#ffe08a;outline:4px solid var(--sun)}
 .chip.drag{position:fixed;z-index:50;pointer-events:none;opacity:.9;transform:rotate(-2deg) scale(1.04);box-shadow:0 10px 20px #0004}
-.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.slot{background:#fff;border-radius:16px;padding:8px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 8px #0002}
-.slot b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
-.slot .gap{flex:1;min-height:52px;border:3px dashed #9fb7c4;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:4px;color:#9aa6ae;font-size:18px}
-.slot .gap.hot{border-color:var(--sun);background:#fff8e6}
-.slot .gap .chip{cursor:pointer;box-shadow:none}
+/* level 3 table: two columns to drop the phrases into */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.col{background:#fff;border-radius:18px;box-shadow:0 3px 10px #0002;overflow:hidden;display:flex;flex-direction:column}
+.col h3{margin:0;padding:8px;text-align:center;font-size:clamp(22px,3vw,28px);color:#fff}
+.col .cg{background:var(--green)}.col .cr{background:var(--red)}
+.zone{flex:1;min-height:200px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch;border:3px dashed transparent;border-radius:0 0 18px 18px}
+.zone.hot{border-color:var(--sun);background:#fff8e6}
+.zone .chip{text-align:center}
 /* bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;background:#ffffffe8;backdrop-filter:blur(4px);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;box-shadow:0 -4px 14px #0002}
 .btn{font-family:inherit;font-size:clamp(22px,3vw,28px);font-weight:800;padding:10px 34px;border-radius:18px;border:none;color:#fff;background:linear-gradient(180deg,#ffd21f,#ff7d12 50%,#d92a14);box-shadow:0 5px 0 #b02a12;cursor:pointer}
@@ -67,7 +68,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .res th{background:#f3f8fb}
 .ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
 .note{font-size:20px;color:#55606b}
-@media (max-width:640px){.grid,.slots{grid-template-columns:1fr}.rows{grid-template-columns:1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.rows{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,10 +99,10 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <!-- level 3: the school gate, drag the right description to each child -->
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
-  <div class="task">اُنْظُرْ إِلى الأَطْفالِ السِّتَّةِ، وَاسْحَبْ إِلى كُلِّ فَراغٍ العِبارَةَ الَّتي تَصِفُ تَصَرُّفَهُ: آمِنٌ أَمْ خَطِرٌ؟</div>
-  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=3" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
+  <div class="task">اُنْظُرْ إِلى الصّورَةِ، ثُمَّ اسْحَبْ كُلَّ عِبارَةٍ إِلى مَكانِها في الجَدْوَلِ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ غَيْرُ آمِنٍ</b>.</div>
+  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=3" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"></div>
   <div class="bank" id="bank"></div>
-  <div class="slots" id="g3"></div>
+  <div class="cols"><div class="col"><h3 class="cg">✔ آمِنٌ</h3><div class="zone" data-v="g"></div></div><div class="col"><h3 class="cr">✖ غَيْرُ آمِنٍ</h3><div class="zone" data-v="r"></div></div></div>
  </section>
  <!-- result -->
  <section class="view" id="v4">
@@ -124,12 +125,12 @@ const L1=[{f:'l1_seatbelt',ok:'g'},{f:'l1_helmet',ok:'g'},{f:'l1_football',ok:'r
 const L2=[{x:8,y:44,ok:'r'},{x:24,y:36,ok:'g'},{x:43,y:46,ok:'r'},{x:56,y:35,ok:'g'},{x:74,y:34,ok:'r'},{x:91,y:30,ok:'g'}];
 // level 3 — the school gate: each child, where he stands, and the phrase that describes him
 const L3=[
- {x:17.5,y:46,p:'يَعْبُرُ وَالإِشارَةُ حَمْراءُ'},
- {x:33,y:65,p:'يَنْتَظِرُ مُمْسِكًا يَدَ أُمِّهِ'},
- {x:42,y:54,p:'يَلْعَبُ بِالكُرَةِ قُرْبَ السَّيّاراتِ'},
- {x:59,y:51,p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ'},
- {x:81,y:52,p:'يَمْشي في الشّارِعِ وَعَيْنُهُ عَلى الجِهازِ'},
- {x:88.5,y:35,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ'}];
+ {p:'يَعْبُرُ وَالإِشارَةُ حَمْراءُ',ok:'r'},
+ {p:'يَنْتَظِرُ مُمْسِكًا يَدَ أُمِّهِ',ok:'g'},
+ {p:'يَلْعَبُ بِالكُرَةِ قُرْبَ السَّيّاراتِ',ok:'r'},
+ {p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ',ok:'g'},
+ {p:'يَمْشي في الشّارِعِ وَعَيْنُهُ عَلى الجِهازِ',ok:'r'},
+ {p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ',ok:'g'}];
 const NEED=[3,5,5],TOTAL=[4,6,6];
 let lv=0,name='';const ans=[[],[],[]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -139,33 +140,22 @@ function answerBox(set,i){const d=document.createElement('div');d.className='ans
 function scene(set,i,label){const s=document.createElement('div');s.className='sc';
  s.innerHTML=`<div class="n">${label}</div><img alt="مشهد ${label}" src="${IMG+set[i].f}.webp">`;s.appendChild(answerBox(set,i));return s}
 function pins(box,list){box.innerHTML='';list.forEach((x,i)=>{const p=document.createElement('div');p.className='pin';p.textContent=i+1;p.style.left=x.x+'%';p.style.top=x.y+'%';box.appendChild(p);x.pin=p})}
-// level 3: a phrase moves by dragging it onto a blank, or by tapping it and then tapping the blank
-let sel=null;
-function chip(text){const c=document.createElement('div');c.className='chip';c.textContent=text;c.dataset.p=text;
- c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let moved=false,ghost=null,hot=null;
-  const move=ev=>{if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<8)return;
-   if(!moved){moved=true;ghost=c.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';document.body.appendChild(ghost);c.style.opacity=.35}
+// level 3: the pupil drags each phrase into the safe or the not-safe column (or back to the bank)
+function chip(item){const c=document.createElement('div');c.className='chip';c.textContent=item.p;item.chip=c;
+ c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let ghost=null,hot=null;
+  const move=ev=>{if(!ghost){if(Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<6)return;ghost=c.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';document.body.appendChild(ghost);c.style.opacity=.35}
    ghost.style.left=(ev.clientX-dx)+'px';ghost.style.top=(ev.clientY-dy)+'px';
-   const g=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.gap');if(hot&&hot!==g)hot.classList.remove('hot');hot=g;if(g)g.classList.add('hot')};
-  const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);
-   if(moved){ghost.remove();c.style.opacity='';if(hot){hot.classList.remove('hot');place(c,hot)}else if(document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.bank'))toBank(c)}
-   else tap(c)};
-  addEventListener('pointermove',move);addEventListener('pointerup',up)})
+   const z=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.zone,.bank');if(hot&&hot!==z)hot.classList.remove('hot');hot=z;if(z)z.classList.add('hot')};
+  const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   if(!ghost)return;ghost.remove();c.style.opacity='';if(hot){hot.classList.remove('hot');hot.appendChild(c);item.pick=hot.dataset.v||null;check()}};
+  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
  return c}
-function tap(c){if(c.parentElement.classList.contains('gap')&&!sel){toBank(c);return}
- if(sel===c){c.classList.remove('sel');sel=null;return}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')}
-function place(c,gap){c.classList.remove('sel');sel=null;const from=c.parentElement,old=gap.querySelector('.chip');if(old===c)return;if(old)toBank(old,true);gap.textContent='';gap.appendChild(c);
- if(from.classList.contains('gap')&&!from.querySelector('.chip'))from.textContent='اِسْحَبْ هُنا';sync()}
-function toBank(c,quiet){c.classList.remove('sel');const from=c.parentElement;$('bank').appendChild(c);if(from.classList.contains('gap')&&!from.querySelector('.chip'))from.textContent='اِسْحَبْ هُنا';if(!quiet)sync()}
-function sync(){ans[2].forEach(x=>{const c=x.gap.querySelector('.chip');x.pick=c?c.dataset.p:null});check()}
 function build(){
  ans[0]=shuffle(L1.map(x=>({...x})));const g1=$('g1');g1.innerHTML='';ans[0].forEach((x,i)=>g1.appendChild(scene(ans[0],i,'المَشْهَدُ '+(i+1))));
  ans[1]=L2.map(x=>({...x}));pins($('pins2'),ans[1]);const g2=$('g2');g2.innerHTML='';
  ans[1].forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b>${i+1}</b>`;r.appendChild(answerBox(ans[1],i));g2.appendChild(r)});
- ans[2]=L3.map(x=>({...x,ok:x.p}));pins($('pins3'),ans[2]);const g3=$('g3'),bank=$('bank');g3.innerHTML='';bank.innerHTML='';sel=null;
- ans[2].forEach((x,i)=>{const s=document.createElement('div');s.className='slot';s.innerHTML=`<b>${i+1}</b><div class="gap">اِسْحَبْ هُنا</div>`;
-  const gap=s.querySelector('.gap');gap.onclick=e=>{if(sel&&!e.target.closest('.chip'))place(sel,gap)};x.gap=gap;g3.appendChild(s)});
- shuffle(L3.map(x=>x.p)).forEach(p=>bank.appendChild(chip(p)))}
+ ans[2]=shuffle(L3.map(x=>({...x,pick:null})));const bank=$('bank');bank.innerHTML='';document.querySelectorAll('#v3 .zone').forEach(z=>z.innerHTML='');
+ ans[2].forEach(x=>bank.appendChild(chip(x)))}
 function show(n){document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));scrollTo(0,0);lv=n;
  document.querySelectorAll('.who').forEach(w=>w.textContent='👦 '+name);$('next').style.display=n===4?'none':'';$('next').textContent=n===0?'اِبْدَأْ':n===3?'اِنْتَهَيْتُ ✔':'المُسْتَوى التّالي';check()}
 function check(){let ready,left=0;
