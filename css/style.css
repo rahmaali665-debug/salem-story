@@ -698,6 +698,16 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #learn .lstart{right:auto;left:24px}
 #learn .lv-a .lback{top:62px}
 #learn .circle.g{background:#22b24c}#learn .circle.r{background:#e0301e}
+/* assessment: two boxes beside each scene, ✔ safe (green) and ✖ danger (red) */
+#learn .pick{display:flex;flex-direction:column;gap:14px;flex:none;margin:0 auto}
+#learn .tk{width:78px;height:78px;box-sizing:border-box;border:5px solid #1f3864;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font:800 46px Tahoma,sans-serif;color:#c3cad3;cursor:pointer;transition:background .15s,transform .15s}
+#learn .tk:hover{transform:scale(1.06)}
+#learn .tk[data-v="g"].on{background:#22b24c;border-color:#22b24c;color:#fff}
+#learn .tk[data-v="r"].on{background:#e0301e;border-color:#e0301e;color:#fff}
+#learn .task i{font-style:normal;font-family:Tahoma,sans-serif;font-weight:800}
+#learn .task .tg{color:#1e9e3e}#learn .task .tr{color:#d62828}
+#learn #a1 .card{cursor:default}
+@media print{#learn .tk{background:#fff!important;color:#b9c0c8!important;border-color:#1f3864!important}}
 
 /* prediction picture v3: the street with the zebra, the school gate open; the teacher and Salem watch a pupil cross */
 #p0 .p0sign{left:838px;top:236px;font-size:22px}

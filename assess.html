@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقويم: أميّز الخطر من الأمان</title>
+<style>
+@font-face{font-family:Tj;font-weight:700;src:url(assets/fonts/tajawal-700.woff2) format('woff2')}
+@font-face{font-family:Tj;font-weight:800;src:url(assets/fonts/tajawal-800.woff2) format('woff2')}
+:root{--ink:#1f3b4d;--green:#1e9e3e;--red:#d62828;--sky:#e9f6fb;--sun:#ffb400}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:linear-gradient(#bfe6f7,#e9f6fb 60%,#f6ecd6);font-family:Tj,'Segoe UI',Tahoma,sans-serif;color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+.view{display:none}.view.on{display:block}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b3122e}
+.sub{text-align:center;font-size:clamp(18px,2.6vw,24px);margin:0 0 12px}
+.task{background:#fff;border-radius:18px;border:4px solid var(--sun);padding:8px 14px;text-align:center;font-size:clamp(19px,2.8vw,26px);margin:8px auto 14px;max-width:900px}
+.task .tg{color:var(--green)}.task .tr{color:var(--red)}
+.lvtag{display:inline-block;background:linear-gradient(180deg,#ffd21f,#ff9d12);color:#7a2300;border-radius:14px;padding:2px 14px;font-size:20px;font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.who{font-size:20px;font-weight:800;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 14px}
+/* start */
+.card0{background:#fff;border-radius:26px;box-shadow:0 8px 24px #0002;padding:22px;max-width:620px;margin:24px auto;text-align:center}
+.card0 img{height:180px}
+.card0 label{display:block;font-size:24px;font-weight:800;margin:10px 0 6px}
+.card0 input{font-family:inherit;font-size:26px;width:100%;max-width:380px;text-align:center;padding:8px;border:4px solid var(--ink);border-radius:16px}
+/* scenes */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pairs{display:grid;gap:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#ffffff80;border:3px dashed #9fb7c4;border-radius:22px;padding:10px}
+.sc{background:#fff;border-radius:20px;border:4px solid #fff;box-shadow:0 5px 14px #0002;padding:8px;display:flex;flex-direction:column;gap:8px}
+.sc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#eee}
+.sc .n{font-size:20px;font-weight:800;text-align:center}
+.ans{display:flex;gap:10px}
+.ans button{flex:1;font-family:inherit;font-size:clamp(20px,2.6vw,26px);font-weight:800;padding:8px 4px;border-radius:16px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:56px}
+.ans button[data-v="g"].on{background:var(--green);border-color:var(--green);color:#fff}
+.ans button[data-v="r"].on{background:var(--red);border-color:var(--red);color:#fff}
+/* level 3 */
+.big{position:relative;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 6px 18px #0003}
+.big img{width:100%;display:block}
+.pin{position:absolute;translate:-50% -50%;width:clamp(30px,4.2vw,46px);height:clamp(30px,4.2vw,46px);border-radius:50%;background:var(--ink);color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(16px,2.4vw,24px);box-shadow:0 3px 8px #0006}
+.pin.g{background:var(--green)}.pin.r{background:var(--red)}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.row{background:#fff;border-radius:16px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 8px #0002}
+.row b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.row .ans{flex:1}.row .ans button{min-height:48px;font-size:22px}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:#ffffffe8;backdrop-filter:blur(4px);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;box-shadow:0 -4px 14px #0002}
+.btn{font-family:inherit;font-size:clamp(22px,3vw,28px);font-weight:800;padding:10px 34px;border-radius:18px;border:none;color:#fff;background:linear-gradient(180deg,#ffd21f,#ff7d12 50%,#d92a14);box-shadow:0 5px 0 #b02a12;cursor:pointer}
+.btn:disabled{filter:grayscale(1);opacity:.45;cursor:default}
+.hint{font-size:20px;align-self:center;color:#55606b}
+/* result */
+.res{background:#fff;border-radius:26px;box-shadow:0 8px 24px #0002;padding:20px;max-width:760px;margin:16px auto;text-align:center}
+.res h2{margin:0;font-size:clamp(28px,5vw,42px);color:var(--green)}
+.res .stars{font-size:54px;color:#f5b301;letter-spacing:6px}
+.res table{width:100%;border-collapse:collapse;margin:12px 0;font-size:clamp(19px,2.6vw,24px)}
+.res td,.res th{border:3px solid #dfe7ec;padding:8px}
+.res th{background:#f3f8fb}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.note{font-size:20px;color:#55606b}
+@media (max-width:640px){.grid,.pair{grid-template-columns:1fr}.rows{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+ <!-- start -->
+ <section class="view on" id="v0">
+  <h1>🎯 تَقْويمٌ: أُمَيِّزُ الخَطَرَ مِنَ الأَمانِ</h1>
+  <div class="card0">
+   <img src="assets/images/salem.webp" alt="سالم">
+   <p class="sub">ثَلاثَةُ مُسْتَوَياتٍ: ⭐ ثُمَّ ⭐⭐ ثُمَّ ⭐⭐⭐</p>
+   <label for="nm">اُكْتُبِ اسْمَكَ</label>
+   <input id="nm" autocomplete="off">
+  </div>
+ </section>
+ <!-- level 1 -->
+ <section class="view" id="v1">
+  <div class="top"><span class="lvtag">المُسْتَوى الأَوَّلُ ⭐</span><span class="who"></span></div>
+  <div class="task">مَيِّزِ المَواقِفَ الخَطِرَةَ مِنَ المَواقِفِ الآمِنَةِ في المَشاهِدِ: اِخْتَرْ <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
+  <div class="grid" id="g1"></div>
+ </section>
+ <!-- level 2 -->
+ <section class="view" id="v2">
+  <div class="top"><span class="lvtag">المُسْتَوى الثّاني ⭐⭐</span><span class="who"></span></div>
+  <div class="task">كُلُّ صورَتَيْنِ مُتَشابِهَتانِ، وَبَيْنَهُما فَرْقٌ واحِدٌ. اُنْظُرْ جَيِّدًا، وَمَيِّزِ الآمِنَ <b class="tg">✔</b> مِنَ الخَطِرِ <b class="tr">✖</b>.</div>
+  <div class="pairs" id="g2"></div>
+ </section>
+ <!-- level 3 -->
+ <section class="view" id="v3">
+  <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
+  <div class="task">في الصّورَةِ سِتَّةُ أَطْفالٍ. مَيِّزْ كُلَّ طِفْلٍ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
+  <div class="big"><img src="assets/images/assess/l3_market.webp" alt="مدخل السوق والحديقة وفيه ستة أطفال"><div id="pins"></div></div>
+  <div class="rows" id="g3"></div>
+ </section>
+ <!-- result -->
+ <section class="view" id="v4">
+  <div class="res">
+   <div class="stars" id="rstars"></div>
+   <h2 id="rtitle"></h2>
+   <p class="sub" id="rname"></p>
+   <table><thead><tr><th>المُسْتَوى</th><th>إِجاباتي الصَّحيحَةُ</th><th>المِعْيارُ</th><th>النَّتيجَةُ</th></tr></thead><tbody id="rbody"></tbody></table>
+   <p class="note">👀 أَرِ مُعَلِّمَكَ هذِهِ الشّاشَةَ.</p>
+  </div>
+ </section>
+</main>
+<div class="bar"><span class="hint" id="hint"></span><button class="btn" id="next" type="button">اِبْدَأْ</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const IMG='assets/images/assess/';
+// ok: 'g' safe, 'r' danger
+const L1=[{f:'l1_seatbelt',ok:'g'},{f:'l1_helmet',ok:'g'},{f:'l1_football',ok:'r'},{f:'l1_parked',ok:'r'}];
+const L2=[[{f:'l2_light_green',ok:'g'},{f:'l2_light_red',ok:'r'}],[{f:'l2_park_hand',ok:'g'},{f:'l2_park_alone',ok:'r'}],[{f:'l2_reverse_far',ok:'g'},{f:'l2_reverse_behind',ok:'r'}]];
+// level 3: the six children, position on the picture in percent (x from the left, y from the top)
+const L3=[{x:8,y:44,ok:'r'},{x:24,y:36,ok:'g'},{x:43,y:46,ok:'r'},{x:56,y:35,ok:'g'},{x:74,y:34,ok:'r'},{x:91,y:30,ok:'g'}];
+const NEED=[3,5,5],TOTAL=[4,6,6];
+let lv=0,name='';const ans=[[],[],[]];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function answerBox(set,i){const d=document.createElement('div');d.className='ans';
+ [['g','✔ آمِنٌ'],['r','✖ خَطِرٌ']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=t;
+  b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set[i].pick=v;if(set[i].pin)set[i].pin.className='pin '+v;check()};d.appendChild(b)});return d}
+function scene(set,i,label){const s=document.createElement('div');s.className='sc';
+ s.innerHTML=`<div class="n">${label}</div><img alt="مشهد ${label}" src="${IMG+set[i].f}.webp">`;s.appendChild(answerBox(set,i));return s}
+function build(){
+ ans[0]=shuffle(L1.map(x=>({...x})));const g1=$('g1');g1.innerHTML='';ans[0].forEach((x,i)=>g1.appendChild(scene(ans[0],i,'المَشْهَدُ '+(i+1))));
+ ans[1]=[];const g2=$('g2');g2.innerHTML='';shuffle(L2.map(p=>shuffle(p.map(x=>({...x}))))).forEach(p=>{const box=document.createElement('div');box.className='pair';
+  p.forEach(x=>{ans[1].push(x);box.appendChild(scene(ans[1],ans[1].length-1,'المَشْهَدُ '+ans[1].length))});g2.appendChild(box)});
+ ans[2]=L3.map(x=>({...x}));const g3=$('g3'),pins=$('pins');g3.innerHTML='';pins.innerHTML='';
+ ans[2].forEach((x,i)=>{const p=document.createElement('div');p.className='pin';p.textContent=i+1;p.style.left=x.x+'%';p.style.top=x.y+'%';pins.appendChild(p);x.pin=p;
+  const r=document.createElement('div');r.className='row';r.innerHTML=`<b>${i+1}</b>`;r.appendChild(answerBox(ans[2],i));g3.appendChild(r)})}
+function show(n){document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));scrollTo(0,0);lv=n;
+ document.querySelectorAll('.who').forEach(w=>w.textContent='👦 '+name);$('next').style.display=n===4?'none':'';$('next').textContent=n===0?'اِبْدَأْ':n===3?'اِنْتَهَيْتُ ✔':'المُسْتَوى التّالي';check()}
+function check(){let ready,left=0;
+ if(lv===0){ready=$('nm').value.trim().length>1;$('hint').textContent=ready?'':'اُكْتُبِ اسْمَكَ أَوَّلًا'}
+ else if(lv<4){left=ans[lv-1].filter(x=>!x.pick).length;ready=left===0;$('hint').textContent=ready?'':'بَقِيَ '+left+' مِنْ '+ans[lv-1].length}
+ $('next').disabled=!ready}
+$('nm').addEventListener('input',check);
+$('next').onclick=()=>{if($('next').disabled)return;if(lv===0){name=$('nm').value.trim();build();show(1)}else if(lv<3)show(lv+1);else result()};
+function result(){let passed=0;const rows=[0,1,2].map(k=>{const c=ans[k].filter(x=>x.pick===x.ok).length,ok=c>=NEED[k];if(ok)passed++;
+  return `<tr><td>${'⭐'.repeat(k+1)}</td><td>${c} مِنْ ${TOTAL[k]}</td><td>${NEED[k]} مِنْ ${TOTAL[k]}</td><td class="${ok?'ok':'no'}">${ok?'✔ حَقَّقَ':'✖ لَمْ يُحَقِّقْ'}</td></tr>`});
+ $('rbody').innerHTML=rows.join('');$('rstars').textContent='★'.repeat(passed)+'☆'.repeat(3-passed);
+ $('rtitle').textContent=passed===3?'أَحْسَنْتَ! تُمَيِّزُ الخَطَرَ مِنَ الأَمانِ':passed?'أَحْسَنْتَ! واصِلِ التَّدَرُّبَ':'نَتَدَرَّبُ مَعًا مَرَّةً أُخْرى';
+ $('rname').textContent='👦 '+name;show(4)}
+check();
+</script>
+</body>
+</html>

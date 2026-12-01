@@ -92,10 +92,10 @@ const scenes={
  walk:{
   setup(){noAnim(()=>{S.bg.style.transform='translateX(0)';feet(S.t,760,SIDE);feet(S.s,640,SIDE);S.s.src=IMG.salem;$('zebra').style.display='none';place(S.c1,1500,590);S.c2.style.left='1500px';S.bus.style.left='1500px';S.ball.style.display='none';$('gline').style.display='none';$('stop').style.display='none'})},
   async intro(){bob(true);S.bg.style.transform='translateX(-700px)';await sleep(2300);bob(false)},
-  q:['يَمْشي سالِمٌ مَعي إِلى المَدْرَسَةِ. أَيْنَ يَمْشي سالِمٌ؟','عَلى حافَةِ الرَّصيفِ','بَعيدًا عَنِ الحافَةِ'],
-  good:1,
+  q:['يَمْشي سالِمٌ مَعي إِلى المَدْرَسَةِ. أَيْنَ يَمْشي سالِمٌ؟','بَعيدًا عَنْ حافَةِ الرَّصيفِ','عَلى حافَةِ الرَّصيفِ'],
+  good:0,
   async wrong(){feet(S.s,560,EDGE);await sleep(900);S.c1.style.transition='left 1.6s ease-out';place(S.c1,820,590);await sleep(1600);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لَوْ زَلَّتْ قَدَمُ سالِمٍ؟ الحافَةُ قَريبَةٌ مِنَ السَّيّاراتِ، فَنَمْشي بَعيدًا عَنْها.'},
-  async right(){feet(S.s,600,SIDE-30);bob(true);S.bg.style.transform='translateX(-1300px)';await sleep(2300);bob(false);return 'سالِمٌ يَمْشي بَعيدًا عَنِ الحافَةِ، بِجانِبِ المُعَلِّمِ عَلِيٍّ.'}
+  async right(){feet(S.s,600,SIDE-30);bob(true);S.bg.style.transform='translateX(-1300px)';await sleep(2300);bob(false);return 'سالِمٌ يَمْشي بَعيدًا عَنْ حافَةِ الرَّصيفِ، بِجانِبِ المُعَلِّمِ عَلِيٍّ.'}
  },
  ball:{
   setup(){noAnim(()=>{S.bg.style.transform='translateX(-1300px)';feet(S.t,760,SIDE);feet(S.s,620,SIDE);S.s.src=IMG.salem;place(S.c1,1500,590);S.ball.style.display='block';place(S.ball,600,455);S.ball.style.transform='rotate(0)'})},
@@ -125,8 +125,8 @@ const scenes={
  cross:{
   setup(){noAnim(()=>{S.bg.style.transform='translateX(-1500px)';$('zebra').style.display='block';S.ball.style.display='none';$('stage').classList.add('crossq');feet(S.t,600,500);feet(S.s,470,500);S.s.src=IMG.salem;place(S.c1,1500,548);place(S.c2,-480,572);place(S.c3,1900,548)})},
   async intro(){S.c1.style.transition='left 3s linear';S.c2.style.transition='left 3.2s linear';void S.c1.offsetWidth;place(S.c1,-500,548);place(S.c2,1400,572);await sleep(1800)},
-  q:['وَصَلْنا إِلى حافَةِ الرَّصيفِ، وَالسَّيّاراتُ تَتَحَرَّكُ. ماذا يَفْعَلُ سالِمٌ؟','يَعْبُرُ الآنَ بِسُرْعَةٍ','يَقِفُ وَيَنْتَظِرُ مَعَ المُعَلِّمِ'],
-  good:1,
+  q:['وَصَلْنا إِلى حافَةِ الرَّصيفِ، وَالسَّيّاراتُ تَتَحَرَّكُ. ماذا يَفْعَلُ سالِمٌ؟','يَقِفُ وَيَنْتَظِرُ مَعَ المُعَلِّمِ','يَعْبُرُ الآنَ بِسُرْعَةٍ'],
+  good:0,
   async wrong(){pairOn=true;salemFront(true);S.s.style.transition='top 1s ease-in,left 1s';feet(S.s,470,ROADY+40);setTimeout(()=>{salemFront(false);pairOn=false},1000);await sleep(500);S.c2.style.transition='none';place(S.c2,-480,572);void S.c2.offsetWidth;S.c2.style.transition='left 1.5s ease-out';S.c2.style.left='-10px';await sleep(1600);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لَوْ لَمْ تَقِفِ السَّيّارَةُ؟ لا نَعْبُرُ وَالسَّيّاراتُ تَتَحَرَّكُ، وَنَنْتَظِرُ الكَبيرَ.'},
   async right(){look('down');say('نَنْتَظِرُ حَتّى تَقِفَ السَّيّاراتُ تَمامًا.');
    // three cars come and stop before the zebra: one from the left, two from the right
@@ -193,7 +193,7 @@ const STORY={
   [{img:'street',when:'🕘 الضُّحى',where:'📍 أَمامَ بَوّابَةِ المَدْرَسَةِ',p:'اليَوْمَ رِحْلَةٌ مَدْرَسِيَّةٌ إِلى الحَديقَةِ!<br>خَرَجَ سالِمٌ مَعَ المُعَلِّمِ عَلِيٍّ، يَنْتَظِرانِ حافِلَةَ المَدْرَسَةِ.',btn:'هَيّا نَنْتَظِرُ'}],
   [{img:'road-hunt',when:'🔔 الحِصَّةُ الأَخيرَةُ',where:'📍 في الصَّفِّ',p:'قَبْلَ جَرَسِ الانْصِرافِ، عَرَضَ المُعَلِّمُ عَلِيٌّ عَلى السَّبّورَةِ صورَةً لِحَيِّ المَدْرَسَةِ.<br>وَقالَ: «قَبْلَ أَنْ نَعودَ إِلى بُيوتِنا، أَنْتُمُ اليَوْمَ مُفَتِّشو الطَّريقِ!»'}]],
  post:[
-  [{img:'street',when:'☀️ الصَّباحُ',where:'📍 المَدْرَسَةُ',p:'مَشى سالِمٌ بَعيدًا عَنِ الحافَةِ، وَعَبَرَ مَعَ المُعَلِّمِ.<br>وَصَلَ إِلى المَدْرَسَةِ سالِمًا، وَبَدَأَ يَوْمُهُ الدِّراسِيُّ.'}],
+  [{img:'street',when:'☀️ الصَّباحُ',where:'📍 المَدْرَسَةُ',p:'مَشى سالِمٌ بَعيدًا عَنْ حافَةِ الرَّصيفِ، وَعَبَرَ مَعَ المُعَلِّمِ.<br>وَصَلَ إِلى المَدْرَسَةِ سالِمًا، وَبَدَأَ يَوْمُهُ الدِّراسِيُّ.'}],
   [{img:'street',when:'🕘 الضُّحى',where:'📍 حافِلَةُ المَدْرَسَةِ',p:'وَقَفَتِ الحافِلَةُ تَمامًا، فَصَعِدَ سالِمٌ بِهُدوءٍ،<br>وَجَلَسَ في مَقْعَدِهِ، وَانْطَلَقَتِ الرِّحْلَةُ.'}],
   [{img:'home-pm',when:'🌇 العَصْرُ',where:'📍 بَيْتُ سالِمٍ',p:'مَشى سالِمٌ عَلى الرَّصيفِ، وَعَبَرَ مِنْ خُطوطِ المُشاةِ.<br>وَصَلَ إِلى البَيْتِ، فَاسْتَقْبَلَتْهُ أُمُّهُ: «الحَمْدُ لِلّهِ عَلى سَلامَتِكَ!»'},
    {img:'home-pm',when:'🌇 العَصْرُ',where:'📍 بَيْتُ سالِمٍ',p:'<b class="big">سالِمٌ وَصَلَ بِسَلامٍ!</b>'}]]};
@@ -301,12 +301,6 @@ $('go0').onclick=()=>{const p=$('p0');p.classList.add('out');$('p1').classList.a
  document.querySelectorAll('#la .lvb').forEach(b=>b.onclick=()=>{document.querySelectorAll('#la .lvb').forEach(x=>x.classList.toggle('on',x===b));
    document.querySelectorAll('#la .act').forEach(a=>a.classList.toggle('on',a.id==='a'+b.dataset.l))});
  document.querySelectorAll('#la .print').forEach(p=>p.onclick=()=>window.print());
- // one star: colour the circles
- let pen='g';
- document.querySelectorAll('#a1 .pen').forEach(p=>p.onclick=()=>{pen=p.dataset.c;document.querySelectorAll('#a1 .pen').forEach(x=>x.classList.toggle('on',x===p))});
- document.querySelectorAll('#a1 .card').forEach(c=>c.onclick=()=>{const k=c.querySelector('.circle');k.classList.remove('g','r');k.classList.add(pen);c.querySelector('.mark').className='mark'});
- $('a1').querySelector('.chk').onclick=()=>{let all=true;document.querySelectorAll('#a1 .card').forEach(c=>{const k=c.querySelector('.circle'),m=c.querySelector('.mark'),ok=k.classList.contains(c.dataset.ok);
-   if(!ok)all=false;m.className='mark '+(ok?'yes':'no');m.textContent=ok?'✔':'✖'});try{all?(cheer(CHEERS[cheerI++%CHEERS.length])):SOUND.soft()}catch(e){}};
  // two stars: join each picture to its sentence
  const svg=$('mlines'),links={};let pick=null;
  function pt(el){const r=el.getBoundingClientRect(),b=svg.getBoundingClientRect(),s=b.width/svg.clientWidth||1;return[(r.left+r.width/2-b.left)/s,(r.top+r.height/2-b.top)/s]}
