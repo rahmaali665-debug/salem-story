@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رتّب اللافتات: عنوان درسنا</title>
+<style>
+@font-face{font-family:Tj;font-weight:700;src:url(assets/fonts/tajawal-700.woff2) format('woff2')}
+@font-face{font-family:Tj;font-weight:800;src:url(assets/fonts/tajawal-800.woff2) format('woff2')}
+@font-face{font-family:Nk;src:url(assets/fonts/noto-naskh-arabic.woff2) format('woff2')}
+:root{--ink:#1f3b4d;--green:#1e9e3e;--red:#d62828;--sun:#ffb400}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1f3b4d;overflow:hidden;font-family:Tj,'Segoe UI',Tahoma,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;border-radius:18px;overflow:hidden;
+ background:url(assets/images/cover-street.jpg) center/cover;box-shadow:0 0 40px #0006;user-select:none}
+#stage::before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffff55,#ffffff00 40%)}
+/* title card */
+.head{position:absolute;top:14px;left:50%;translate:-50% 0;width:900px;background:#fffdf6;border:5px solid #ff8a1f;border-radius:30px;padding:8px 24px 10px;text-align:center;box-shadow:0 8px 20px #0003;z-index:5}
+.head .chip{display:inline-block;background:linear-gradient(180deg,#ffd21f,#ff9d12);color:#7a2300;border-radius:16px;padding:2px 16px;font-size:22px;font-weight:800}
+.head h1{margin:4px 0 0;font-size:40px;font-weight:800;color:#b3122e}
+.head p{margin:2px 0 0;font-family:Nk,Tj;font-size:24px;color:#1f3864}
+/* the four pupils */
+.boy{position:absolute;bottom:58px;width:220px;transition:left 1.4s cubic-bezier(.45,1.35,.5,1);z-index:3}
+.boy img{display:block;width:100%;filter:drop-shadow(0 10px 8px #0004)}
+.boy .word{position:absolute;display:flex;align-items:center;justify-content:center;font-family:Tj;font-weight:800;font-size:44px;color:#1f3b4d;line-height:1;white-space:nowrap;padding-bottom:6px}
+.boy.hop{animation:hop .5s ease-in-out 3}
+@keyframes hop{50%{translate:0 -26px}}
+.boy.ok .word::after{content:'✔';position:absolute;top:-30px;left:-12px;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+/* timer and buttons */
+.bar{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;z-index:6}
+.btn{font-family:inherit;font-size:28px;font-weight:800;padding:8px 28px;border-radius:20px;border:4px solid #fff1a8;color:#fff;background:linear-gradient(180deg,#ffd21f,#ff7d12 50%,#d92a14);box-shadow:0 6px 0 #b02a12;cursor:pointer;text-shadow:0 2px 0 #8c1a06}
+.btn.blue{background:linear-gradient(180deg,#6fc3ff,#1f6fd1);box-shadow:0 6px 0 #154c91;text-shadow:0 2px 0 #123a6e}
+.btn.green{background:linear-gradient(180deg,#5fd67a,#1e9e3e);box-shadow:0 6px 0 #14692a;text-shadow:0 2px 0 #0f4f20}
+.btn[hidden]{display:none}
+#timer{font-size:34px;font-weight:800;background:#fff;border:5px solid var(--ink);border-radius:18px;padding:0 18px;min-width:120px;text-align:center}
+#timer.end{color:#fff;background:var(--red);border-color:#fff;animation:pulse .6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+/* raise your boards, then the answer */
+#raise{position:absolute;left:50%;top:44%;translate:-50% -50%;font-size:96px;font-weight:800;color:#fff;text-shadow:0 6px 0 #b02a12,0 0 30px #ff7d12;z-index:7;display:none;white-space:nowrap}
+#raise.on{display:block;animation:zoom 1.2s ease-out both}
+@keyframes zoom{from{scale:.3;opacity:0}40%{scale:1.1;opacity:1}to{scale:1;opacity:1}}
+#answer{position:absolute;top:158px;left:50%;translate:-50% 0;background:#eafbef;border:5px solid var(--green);border-radius:26px;padding:6px 30px;font-size:46px;font-weight:800;color:#14692a;z-index:5;display:none;box-shadow:0 8px 18px #0003;white-space:nowrap}
+#answer.on{display:block;animation:zoom .9s ease-out both}
+.head.done{border-color:var(--green);background:#eafbef;animation:zoom .8s ease-out both}
+.head.done h1{color:#14692a;font-size:52px}
+.head.done .chip{background:linear-gradient(180deg,#5fd67a,#1e9e3e);color:#fff}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="head"><span class="chip">🪧 لافِتاتٌ مُبَعْثَرَةٌ</span>
+  <h1>رَتِّبِ اللّافِتاتِ لِتَكْتَشِفَ عُنْوانَ دَرْسِنا</h1>
+  <p>اُكْتُبِ الكَلِماتِ عَلى سَبّورَتِكَ بِالتَّرْتيبِ الصَّحيحِ.</p></div>
+ <div id="answer">أَحْمي نَفْسي عَلى الطَّريقِ ✔</div>
+ <div id="raise">✋ اِرْفَعوا سَبّوراتِكُمْ!</div>
+ <div id="boys"></div>
+ <div class="bar">
+  <button class="btn blue" id="go" type="button">⏱️ اِبْدَأْ</button>
+  <span id="timer">2:00</span>
+  <button class="btn" id="up" type="button">✋ اِرْفَعوا السَّبّوراتِ</button>
+  <button class="btn green" id="reveal" type="button">✨ لِنَكْتَشِفِ العُنْوانَ</button>
+  <a class="btn" id="story" href="index.html" hidden>📖 إِلى قِصَّةِ سالِمٍ</a>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*0.98;$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+// each pupil: his picture, the box of the blank sign on the picture (percent), his word and its place in the title (1 = rightmost)
+const BOYS=[
+ {img:'boy1',sign:{l:0.7,t:0.3,w:98.3,h:20.7},word:'الطَّريقِ',right:4},
+ {img:'boy2',sign:{l:3.3,t:0.4,w:93.5,h:22.8},word:'أَحْمي',right:1},
+ {img:'boy3',sign:{l:1.5,t:0.5,w:97,h:20.8},word:'عَلى',right:3},
+ {img:'boy4',sign:{l:0.7,t:0.4,w:98.3,h:24.7},word:'نَفْسي',right:2}];
+// four places from right to left; the pupils start shuffled
+const SLOT=[900,640,380,120];
+const els=BOYS.map((b,i)=>{const d=document.createElement('div');d.className='boy';
+ d.innerHTML=`<img src="assets/images/opening/${b.img}.webp" alt="تلميذ يرفع لافتة"><div class="word">${b.word}</div>`;
+ const w=d.querySelector('.word');w.style.left=b.sign.l+'%';w.style.top=b.sign.t+'%';w.style.width=b.sign.w+'%';w.style.height=b.sign.h+'%';
+ d.style.left=SLOT[i]+'px';$('boys').appendChild(d);return d});
+// sounds start after the first touch
+let AC=null;function tone(f,t0,d,v){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,AC.currentTime+t0);g.gain.linearRampToValueAtTime(v||.15,AC.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05)}catch(e){}}
+// two-minute countdown
+let left=120,tick=null;
+function show(){$('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+$('go').onclick=()=>{clearInterval(tick);left=120;show();$('timer').classList.remove('end');tone(660,0,.15);
+ tick=setInterval(()=>{left--;show();if(left<=10&&left>0)tone(880,0,.08,.08);if(left<=0){clearInterval(tick);$('timer').classList.add('end');[523,659,784].forEach((f,i)=>tone(f,i*.15,.3))}},1000)};
+$('up').onclick=()=>{clearInterval(tick);const r=$('raise');r.classList.remove('on');void r.offsetWidth;r.classList.add('on');[392,523,659].forEach((f,i)=>tone(f,i*.12,.25));setTimeout(()=>r.classList.remove('on'),2600)};
+// the answer: the pupils walk to their right places, then the title shows
+$('reveal').onclick=()=>{clearInterval(tick);$('raise').classList.remove('on');
+ els.forEach((d,i)=>{d.classList.add('hop');d.style.left=SLOT[BOYS[i].right-1]+'px'});
+ setTimeout(()=>{els.forEach(d=>{d.classList.remove('hop');d.classList.add('ok')});const h=document.querySelector('.head');h.classList.add('done');h.querySelector('.chip').textContent='🎉 أَحْسَنْتُمْ! هذا عُنْوانُ دَرْسِنا';h.querySelector('h1').textContent='أَحْمي نَفْسي عَلى الطَّريقِ';h.querySelector('p').textContent='قارِنْ سَبّورَتَكَ بِالعُنْوانِ: هَلْ رَتَّبْتَهُ مِثْلَهُ؟';[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.35));
+  $('story').hidden=false;['go','up','reveal'].forEach(id=>$(id).hidden=true);$('timer').hidden=true},1600)};
+</script>
+</body>
+</html>
