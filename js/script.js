@@ -83,7 +83,7 @@ function cheer(c){const box=$('cheer');box.innerHTML='';box.className='';void bo
   if(c.fx==='gift')box.className='gift';
   (c.burst||[]).forEach((x,i)=>{for(let k=0;k<3;k++){const s=document.createElement('span');s.textContent=x;s.className='cb';const ang=(i*3+k)/((c.burst.length)*3)*Math.PI*2;s.style.setProperty('--dx',Math.cos(ang)*(220+k*60)+'px');s.style.setProperty('--dy',Math.sin(ang)*(160+k*40)-60+'px');s.style.animationDelay=(c.fx==='gift'?.75:.1)+k*.05+'s';box.appendChild(s)}});
   box.classList.add('go');try{SOUND[c.fx]()}catch(e){}clearTimeout(cheer.t);cheer.t=setTimeout(()=>{box.innerHTML='';box.className=''},2600)}
-function panel(ok,text,book){return new Promise(r=>{const p=$('panel');p.className=ok?'ok':'no';talkFromTeacher(p,ok);const c=ok?CHEERS[cheerI++%CHEERS.length]:{...HINTS[hintI++%HINTS.length],fx:'soft'};cheer(c);$('pmark').textContent=c.t;$('ptext').textContent=text;const bk=$('book');if(book){bk.innerHTML=book;bk.style.display='block'}else bk.style.display='none';$('pbtn').textContent=ok?'التالي':'نعيد المشهد';p.style.display='block';$('pbtn').onclick=()=>{p.style.display='none';r()}})}
+function panel(ok,text,book){return new Promise(r=>{const p=$('panel');if(ok&&!salemWalk.on&&S.s.src.includes('/down.webp'))S.s.src=SF.look;p.className=ok?'ok':'no';talkFromTeacher(p,ok);const c=ok?CHEERS[cheerI++%CHEERS.length]:{...HINTS[hintI++%HINTS.length],fx:'soft'};cheer(c);$('pmark').textContent=c.t;$('ptext').textContent=text;const bk=$('book');if(book){bk.innerHTML=book;bk.style.display='block'}else bk.style.display='none';$('pbtn').textContent=ok?'التالي':'نعيد المشهد';p.style.display='block';$('pbtn').onclick=()=>{p.style.display='none';r()}})}
 let stars=[],ci=0,si=0;
 function drawStars(n){$('stars').style.display=n?'flex':'none';$('stars').innerHTML='';for(let i=0;i<n;i++){const d=document.createElement('span');d.className='star'+(stars[i]?' on':'');d.textContent='★';$('stars').appendChild(d)}}
 // ---------- scenes ----------
@@ -105,8 +105,8 @@ const scenes={
   async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,560,ROADY);await sleep(700);S.c1.style.transition='left 1.4s ease-out';place(S.c1,760,590);await sleep(1500);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ؟ السّائِقُ قَدْ لا يَراهُ، وَقَدْ لا يَقْدِرُ أَنْ يَقِفَ. لا نَجْري خَلْفَ الكُرَةِ إِلى الشّارِعِ.'},
   async right(){S.s.src=IMG.salem;
    // Salem stays on the pavement and asks his teacher for the ball
-   say('«يا أُسْتاذُ، كُرَتي! لَنْ أَنْزِلَ إِلى الشّارِعِ».','سالم');look('down');await sleep(2200);
-   say('أَحْسَنْتَ يا سالِمُ! نَنْتَظِرُ حَتّى يَصيرَ الشّارِعُ خالِيًا مِنَ السَّيّاراتِ.');look('down');await sleep(900);S.c1.style.transition='left 2.4s linear';place(S.c1,-500,590);await sleep(2500);
+   say('«يا أُسْتاذُ، كُرَتي! لَنْ أَنْزِلَ إِلى الشّارِعِ».','سالم');look('up');await sleep(2200);
+   say('أَحْسَنْتَ يا سالِمُ! نَنْتَظِرُ حَتّى يَصيرَ الشّارِعُ خالِيًا مِنَ السَّيّاراتِ.');look('up');await sleep(900);S.c1.style.transition='left 2.4s linear';place(S.c1,-500,590);await sleep(2500);
    say('صارَ الشّارِعُ خالِيًا، فَيُحْضِرُ المُعَلِّمُ الكُرَةَ.');
    // 1) the teacher walks to the ball, bends and picks it up
    const bw=S.ball.offsetWidth||80,bcx=parseFloat(S.ball.style.left)+bw/2,bfoot=parseFloat(S.ball.style.top)+bw+6;
@@ -128,7 +128,7 @@ const scenes={
   q:['وَصَلْنا إِلى حافَةِ الرَّصيفِ، وَالسَّيّاراتُ تَتَحَرَّكُ. ماذا يَفْعَلُ سالِمٌ؟','يَقِفُ وَيَنْتَظِرُ مَعَ المُعَلِّمِ','يَعْبُرُ الآنَ بِسُرْعَةٍ'],
   good:0,
   async wrong(){pairOn=true;salemFront(true);S.s.style.transition='top 1s ease-in,left 1s';feet(S.s,470,ROADY+40);setTimeout(()=>{salemFront(false);pairOn=false},1000);await sleep(500);S.c2.style.transition='none';place(S.c2,-480,572);void S.c2.offsetWidth;S.c2.style.transition='left 1.5s ease-out';S.c2.style.left='-10px';await sleep(1600);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لَوْ لَمْ تَقِفِ السَّيّارَةُ؟ لا نَعْبُرُ وَالسَّيّاراتُ تَتَحَرَّكُ، وَنَنْتَظِرُ الكَبيرَ.'},
-  async right(){look('down');say('نَنْتَظِرُ حَتّى تَقِفَ السَّيّاراتُ تَمامًا.');
+  async right(){look('up');say('نَنْتَظِرُ حَتّى تَقِفَ السَّيّاراتُ تَمامًا.');
    // three cars come and stop before the zebra: one from the left, two from the right
    [S.c1,S.c2,S.c3].forEach(c=>{c.style.transition='none'});place(S.c1,1500,548);place(S.c3,1950,548);place(S.c2,-480,572);void S.c1.offsetWidth;
    S.c1.style.transition='left 2.4s cubic-bezier(.2,.7,.3,1)';S.c3.style.transition='left 2.9s cubic-bezier(.2,.7,.3,1)';S.c2.style.transition='left 2.6s cubic-bezier(.2,.7,.3,1)';
@@ -268,12 +268,13 @@ function showPass(fresh){
   document.querySelectorAll('#passport .stn').forEach((el,i)=>{el.classList.toggle('done',done[i]);el.classList.remove('fresh');if(i===fresh){void el.offsetWidth;el.classList.add('fresh')}});
   const n=done.filter(Boolean).length,all=n===3;
   $('passport').classList.toggle('all',all);
-  $('learnbtn').style.display=all?'':'none';
+  $('learnbtn').style.display=all?'':'none';$('passnext').style.display=all?'none':'';
   $('passmsg').textContent=all?'اِكْتَمَلَتْ رِحْلَةُ سالِمٍ: وَصَلَ بِسَلامٍ! أَحْسَنْتُمْ يا أَبْطالَ الطَّريقْ!':n===0?'أَكْمِلوا المَحَطّاتِ لِتَخْتِموا البِطاقَةَ':(n===2?'بَقِيَ خَتْمٌ واحِدٌ':'بَقِيَ خَتْمانِ')+' لِتَنالوا الوِسامَ';
   const r=$('passreset');r.dataset.sure='';r.textContent='صَفٌّ جَديدٌ (مَسْحُ الأَخْتامِ)';
 }
 $('ebtn').onclick=()=>showPass(ci);
 $('passbtn').onclick=()=>showPass();
+$('passnext').onclick=()=>{const i=done.indexOf(false);$('passport').style.display='none';if(i<0){$('menu').style.display='flex';return}runChapter(i)};
 $('passback').onclick=()=>{$('passport').style.display='none';$('menu').style.display='flex'};
 $('passreset').onclick=()=>{const r=$('passreset');if(!r.dataset.sure){r.dataset.sure='1';r.textContent='اضْغَطْ مَرَّةً أُخْرى لِلتَّأْكيدِ';return}done=[false,false,false];savePass();showPass()};
 // the menu button returns straight to the stations, not to the cover

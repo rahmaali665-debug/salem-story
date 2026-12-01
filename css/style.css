@@ -741,3 +741,6 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 /* wrong answer: the scene freezes and the class thinks what could have happened */
 #stage.freeze #bg,#stage.freeze #car1,#stage.freeze #car2,#stage.freeze #car3,#stage.freeze #bus,#stage.freeze #salem,#stage.freeze #teacher,#stage.freeze #ball,#stage.freeze #zebra,#stage.freeze #bstop{filter:grayscale(.85) brightness(.92)}
 #stage.freeze::after{content:'⏸';position:absolute;left:28px;top:96px;font-size:64px;z-index:4;opacity:.85}
+
+/* the passport keeps one action: on to the next station */
+#passback[hidden],#passstart[hidden],#passreset[hidden]{display:none!important}
