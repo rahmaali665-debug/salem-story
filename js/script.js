@@ -36,7 +36,7 @@ function dropBall(){cancelAnimationFrame(holdRaf);holdRaf=0;S.ball.classList.rem
 function pupils(ok){const box=$('pupils');box.innerHTML='';box.className=ok===undefined?'':ok?'all':'one';if(ok===undefined)return;
   for(let i=0;i<(ok?6:1);i++){const m=document.createElement('img');m.src='assets/images/kid-'+(ok?'yes':'no')+'.webp?v=2';m.alt=ok?'تلميذ يرفع علامة صح':'تلميذ يرفع علامة خطأ';m.style.animationDelay=(i*.18)+'s';box.appendChild(m)}}
 function freeze(on=true){$('stage').classList.toggle('freeze',on)}
-function hideUI(){$('stage').classList.remove('busq','crossq','freeze');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
+function hideUI(){$('bstop').style.display='none';$('stage').classList.remove('busq','crossq','freeze');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
 function stepAside(maxRight){let left=parseFloat(S.t.style.left);const w=S.t.offsetWidth||279;
   if(left+w>maxRight&&parseFloat(S.t.style.top)<300){const d=left+w-maxRight;left-=d;walkPair(800,true);[S.t,S.s].forEach(e=>{e.style.transition='left .8s ease-in-out';void e.offsetWidth;e.style.left=(parseFloat(e.style.left)-d)+'px'})}
   return left+w}
@@ -145,7 +145,7 @@ const scenes={
   book:'«لَا أَقْطَعُ الشَّارِعَ وَالسَّيَارَاتُ تَتَحَرَّكُ.»<small>كتاب التربية للمواطنة، الصف الثاني، ص 43</small>'
  },
  bus:{
-  setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';const g=$('gline');g.style.display='block';g.style.left='110px';g.style.top='484px';g.style.width='600px';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.top='495px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
+  setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';$('bstop').style.display='flex';const g=$('gline');g.style.display='block';g.style.left='110px';g.style.top='484px';g.style.width='600px';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.top='495px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
   async intro(){S.bus.style.transition='left 3s ease-out';void S.bus.offsetWidth;S.bus.style.left='752px';await sleep(3000)},
   q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','عِنْدَ طَرَفِ الرَّصيفِ، وَيُلَوِّحُ لِلْحافِلَةِ','خَلْفَ الخَطِّ الأَخْضَرِ'],
   good:1,
