@@ -287,30 +287,14 @@ pg(toMenu?-1:0);
 if(!toMenu){$('p0').style.display='block'}
 $('go0').onclick=()=>{const p=$('p0');p.classList.add('out');$('p1').classList.add('reveal');setTimeout(()=>{p.style.display='none';p.classList.remove('out')},700)};$('go1').onclick=async()=>{pg(-1);$('menu').style.display='none';await storyPages(STORY.open);$('menu').style.display='';pg(1)};$('go2').onclick=()=>pg(2);$('go3').onclick=()=>{pg(-1)};
 
-// ---------- end of the story: what did we learn, the scroll, and the three-level activity ----------
+// ---------- end of the story: what did we learn and the scroll ----------
 (function(){
- const L=$('learn'),views={q:$('lq'),s:$('ls'),t:$('lt'),a:$('la')};
+ const L=$('learn'),views={q:$('lq'),s:$('ls')};
  function show(v){Object.values(views).forEach(x=>x.classList.remove('on'));views[v].classList.add('on')}
  function openLearn(){$('passport').style.display='none';$('menu').style.display='none';L.style.display='block';show('q')}
  $('learnbtn').onclick=openLearn;$('menulearn').onclick=openLearn;
  $('openscroll').onclick=()=>{show('s');try{SOUND.star()}catch(e){}};
- $('toact').onclick=()=>{show('t');try{cheer(CHEERS[1])}catch(e){}};
- $('giveact').onclick=()=>show('a');
  // back to the cover with the title and the motto
  function toStart(){L.style.display='none';$('passport').style.display='none';$('end').style.display='none';$('menu').style.display='none';hideUI();pg(0);const c=$('p1');c.classList.remove('reveal');void c.offsetWidth;c.classList.add('reveal')}
- $('learnstart').onclick=toStart;$('passstart').onclick=toStart;
- $('learnback').onclick=()=>{L.style.display='none';$('menu').style.display='';markMenu()};
- document.querySelectorAll('#la .lvb').forEach(b=>b.onclick=()=>{document.querySelectorAll('#la .lvb').forEach(x=>x.classList.toggle('on',x===b));
-   document.querySelectorAll('#la .act').forEach(a=>a.classList.toggle('on',a.id==='a'+b.dataset.l))});
- document.querySelectorAll('#la .print').forEach(p=>p.onclick=()=>window.print());
- // two stars: join each picture to its sentence
- const svg=$('mlines'),links={};let pick=null;
- function pt(el){const r=el.getBoundingClientRect(),b=svg.getBoundingClientRect(),s=b.width/svg.clientWidth||1;return[(r.left+r.width/2-b.left)/s,(r.top+r.height/2-b.top)/s]}
- function draw(){svg.innerHTML='';Object.entries(links).forEach(([a,b])=>{const pa=pt(document.querySelector(`#a2 [data-a="${a}"] .pt`)),pb=pt(document.querySelector(`#a2 [data-b="${b}"] .pt`));
-   const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',pa[0]);l.setAttribute('y1',pa[1]);l.setAttribute('x2',pb[0]);l.setAttribute('y2',pb[1]);l.setAttribute('class','ml'+(svg.dataset.checked?(a===b?' ok':' no'):''));svg.appendChild(l)})}
- document.querySelectorAll('#a2 [data-a]').forEach(r=>r.onclick=()=>{document.querySelectorAll('#a2 .mrow').forEach(x=>x.classList.remove('sel'));pick=r.dataset.a;r.classList.add('sel')});
- document.querySelectorAll('#a2 [data-b]').forEach(r=>r.onclick=()=>{if(!pick)return;Object.keys(links).forEach(k=>{if(links[k]===r.dataset.b)delete links[k]});links[pick]=r.dataset.b;pick=null;delete svg.dataset.checked;
-   document.querySelectorAll('#a2 .mrow').forEach(x=>x.classList.remove('sel'));draw()});
- $('a2').querySelector('.chk').onclick=()=>{svg.dataset.checked='1';draw();const all=['walk','bus','cross'].every(k=>links[k]===k);try{all?cheer(CHEERS[cheerI++%CHEERS.length]):SOUND.soft()}catch(e){}};
- $('a2').querySelector('.redo').onclick=()=>{Object.keys(links).forEach(k=>delete links[k]);delete svg.dataset.checked;draw()};
+ $('toact').onclick=toStart;$('passstart').onclick=toStart;
 })();
