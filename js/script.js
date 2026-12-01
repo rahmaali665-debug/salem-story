@@ -40,11 +40,11 @@ function hideUI(){$('bstop').style.display='none';$('stage').classList.remove('b
 function stepAside(maxRight){let left=parseFloat(S.t.style.left);const w=S.t.offsetWidth||279;
   if(left+w>maxRight&&parseFloat(S.t.style.top)<300){const d=left+w-maxRight;left-=d;walkPair(800,true);[S.t,S.s].forEach(e=>{e.style.transition='left .8s ease-in-out';void e.offsetWidth;e.style.left=(parseFloat(e.style.left)-d)+'px'})}
   return left+w}
-function besideTeacher(right){$('bubble').classList.remove('wide');$('bubble').style.top='';const b=$('bubble'),x=right+30,room=1262-x;b.classList.toggle('talk',room>=300);
+function besideTeacher(right){$('bubble').classList.remove('wide');$('bubble').style.top='';$('bubble').style.fontSize='';const b=$('bubble'),x=right+30,room=1262-x;b.classList.toggle('talk',room>=300);
   if(room>=300){b.style.left=x+'px';b.style.width=Math.min(450,room)+'px';b.style.setProperty('--tail',Math.max(40,parseFloat(S.t.style.top)+70-90)+'px')}else{b.style.left=b.style.width=''}}
 function say(t,who){$('who').textContent=who||'المعلم علي';$('btext').textContent=t;$('bubble').style.display='block';besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279))}
 function ask(q,a,b){$('who').textContent='المعلم علي';$('btext').textContent=q;$('bubble').style.display='block';
-  if($('stage').classList.contains('busq')){besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279));const u=$('bubble');u.classList.add('wide');u.style.width='auto';u.style.left=(1272-u.offsetWidth)+'px';u.style.top='170px'}else besideTeacher(stepAside(790));$('chA').querySelector('span').textContent=a;$('chB').querySelector('span').textContent=b;$('choices').style.display='flex';$('vote').style.display='block'}
+  if($('stage').classList.contains('busq')){besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279));const u=$('bubble');u.classList.add('wide');u.style.width='auto';u.style.fontSize='38px';u.style.left=(1272-u.offsetWidth)+'px';u.style.top='170px'}else besideTeacher(stepAside(790));$('chA').querySelector('span').textContent=a;$('chB').querySelector('span').textContent=b;$('choices').style.display='flex';$('vote').style.display='block'}
 function waitTap(label){return new Promise(r=>{const b=$('tap');b.textContent=label||'التالي';b.style.display='block';b.onclick=()=>{b.style.display='none';r()}})}
 // success: a talking cloud on the teacher's side (the pair steps left if there is no room)
 function talkFromTeacher(p,ok){p.classList.remove('talk');p.style.left=p.style.top=p.style.width='';
@@ -145,12 +145,12 @@ const scenes={
   book:'«لَا أَقْطَعُ الشَّارِعَ وَالسَّيَارَاتُ تَتَحَرَّكُ.»<small>كتاب التربية للمواطنة، الصف الثاني، ص 43</small>'
  },
  bus:{
-  setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';$('bstop').style.display='flex';const g=$('gline');g.style.display='block';g.style.left='110px';g.style.top='484px';g.style.width='600px';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.top='495px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
+  setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';$('bstop').style.display='flex';$('gline').style.display='none';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.top='495px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
   async intro(){S.bus.style.transition='left 3s ease-out';void S.bus.offsetWidth;S.bus.style.left='752px';await sleep(3000)},
-  q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','يَرْكُضُ إِلى الشّارِعِ، وَيُلَوِّحُ لِلسّائِقِ لِيَقِفَ','خَلْفَ الخَطِّ الأَخْضَرِ'],
+  q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','يَرْكُضُ إِلى الشّارِعِ، وَيُلَوِّحُ لِلسّائِقِ لِيَقِفَ','يَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ'],
   good:1,
-  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,270,ROADY-20);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ في الشّارِعِ أَمامَ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ خَلْفَ الخَطِّ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
-  async right(){S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='520px';await sleep(2700);return 'انْتَظَرَ سالِمٌ خَلْفَ الخَطِّ الأَخْضَرِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
+  async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,270,ROADY-20);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ في الشّارِعِ أَمامَ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
+  async right(){S.s.style.transition='left 1.8s ease-in-out';void S.s.offsetWidth;S.s.style.left='700px';await sleep(1900);S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='520px';await sleep(2700);return 'انْتَظَرَ سالِمٌ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
  }
 };
 // ---------- station three: find the dangers in one painting of the neighbourhood ----------
@@ -219,7 +219,7 @@ async function storyPages(list){const st=$('story');
  st.style.display='none'}
 const chapters=[
  {title:'المحطة الأولى: الرصيف',list:['walk','ball','cross'],end:{stamp:'خُتِمَتْ بِطاقَةُ رِحْلَتي الآمِنَةِ: الرَّصيفُ',rhyme:'قَبْلَ أَنْ تَعْبُرَ الطَّريقْ، قِفْ وَانْظُرْ يا سالِمْ<br>أَمْشي وَلا أَرْكُضْ… وَأَعْبُرُ مَعَ الكِبارْ'}},
- {title:'المحطة الثانية: الحافلة',list:['bus'],end:{stamp:'أَحْسَنْتُمْ! نَنْتَظِرُ الحافِلَةَ خَلْفَ الخَطِّ',rhyme:'قَبْلَ أَنْ تَعْبُرَ الطَّريقْ، قِفْ وَانْظُرْ يا سالِمْ'}},
+ {title:'المحطة الثانية: الحافلة',list:['bus'],end:{stamp:'أَحْسَنْتُمْ! نَنْتَظِرُ الحافِلَةَ بِجانِبِ مَوْقِفِها',rhyme:'قَبْلَ أَنْ تَعْبُرَ الطَّريقْ، قِفْ وَانْظُرْ يا سالِمْ'}},
  {title:'المحطة الثالثة: طريق العودة',list:['mission'],end:{stamp:'أَحْسَنْتُمْ يا مُفَتِّشي الطَّريقِ!',rhyme:'قَبْلَ أَنْ تَعْبُرَ الطَّريقْ، قِفْ وَانْظُرْ يا سالِمْ'}}
 ];
 async function runScene(key){
