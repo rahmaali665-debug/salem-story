@@ -21,11 +21,11 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 #gline{position:absolute;height:12px;border-radius:6px;background:#2fbf4a;box-shadow:0 0 0 3px #fff8;display:none}
 #stop{position:absolute;display:none;width:70px}
 /* bus stop sign: the marked place where pupils wait for the school bus */
-#bstop{position:absolute;left:600px;top:4px;width:150px;height:486px;display:none;flex-direction:column;align-items:center}
-#bstop .pan{width:150px;box-sizing:border-box;background:#fff;border:4px solid #1b1b1b;border-radius:14px;box-shadow:0 4px 10px #0004;padding:4px 6px 5px;text-align:center}
-#bstop .pan img{width:116px;display:block;margin:0 auto}
-#bstop b{display:block;color:#111;font:800 18px/1.2 Tj,Tahoma,sans-serif;margin-top:1px;white-space:nowrap}
-#bstop .pole{flex:1;width:10px;background:linear-gradient(90deg,#8c98a3,#dfe5ea,#8c98a3);border-radius:0 0 4px 4px}
+#bstop{position:absolute;left:572px;top:170px;width:100px;height:320px;display:none;flex-direction:column;align-items:center}
+#bstop .pan{width:100px;box-sizing:border-box;background:#fff;border:4px solid #1b1b1b;border-radius:14px;box-shadow:0 4px 10px #0004;padding:4px 6px 5px;text-align:center}
+#bstop .pan img{width:80px;display:block;margin:0 auto}
+#bstop b{display:block;color:#111;font:800 13px/1.2 Tj,Tahoma,sans-serif;margin-top:1px;white-space:nowrap}
+#bstop .pole{flex:1;width:8px;background:linear-gradient(90deg,#8c98a3,#dfe5ea,#8c98a3);border-radius:0 0 4px 4px}
 /* UI */
 #top{position:absolute;top:14px;right:18px;left:18px;display:flex;justify-content:space-between;align-items:center;z-index:20;pointer-events:none}
 #title{background:#fffdf5ee;border:3px solid #1f4e9a;border-radius:16px;padding:6px 18px;font-weight:800;font-size:26px;color:#1f3864}

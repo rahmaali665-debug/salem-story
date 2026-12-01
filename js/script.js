@@ -40,11 +40,11 @@ function hideUI(){$('bstop').style.display='none';$('stage').classList.remove('b
 function stepAside(maxRight){let left=parseFloat(S.t.style.left);const w=S.t.offsetWidth||279;
   if(left+w>maxRight&&parseFloat(S.t.style.top)<300){const d=left+w-maxRight;left-=d;walkPair(800,true);[S.t,S.s].forEach(e=>{e.style.transition='left .8s ease-in-out';void e.offsetWidth;e.style.left=(parseFloat(e.style.left)-d)+'px'})}
   return left+w}
-function besideTeacher(right){$('bubble').classList.remove('wide');const b=$('bubble'),x=right+30,room=1262-x;b.classList.toggle('talk',room>=300);
+function besideTeacher(right){$('bubble').classList.remove('wide');$('bubble').style.top='';const b=$('bubble'),x=right+30,room=1262-x;b.classList.toggle('talk',room>=300);
   if(room>=300){b.style.left=x+'px';b.style.width=Math.min(450,room)+'px';b.style.setProperty('--tail',Math.max(40,parseFloat(S.t.style.top)+70-90)+'px')}else{b.style.left=b.style.width=''}}
 function say(t,who){$('who').textContent=who||'المعلم علي';$('btext').textContent=t;$('bubble').style.display='block';besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279))}
 function ask(q,a,b){$('who').textContent='المعلم علي';$('btext').textContent=q;$('bubble').style.display='block';
-  if($('stage').classList.contains('busq')){besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279));const u=$('bubble');u.classList.add('wide');u.style.width='auto'}else besideTeacher(stepAside(790));$('chA').querySelector('span').textContent=a;$('chB').querySelector('span').textContent=b;$('choices').style.display='flex';$('vote').style.display='block'}
+  if($('stage').classList.contains('busq')){besideTeacher(parseFloat(S.t.style.left)+(S.t.offsetWidth||279));const u=$('bubble');u.classList.add('wide');u.style.width='auto';u.style.left=(1272-u.offsetWidth)+'px';u.style.top='170px'}else besideTeacher(stepAside(790));$('chA').querySelector('span').textContent=a;$('chB').querySelector('span').textContent=b;$('choices').style.display='flex';$('vote').style.display='block'}
 function waitTap(label){return new Promise(r=>{const b=$('tap');b.textContent=label||'التالي';b.style.display='block';b.onclick=()=>{b.style.display='none';r()}})}
 // success: a talking cloud on the teacher's side (the pair steps left if there is no room)
 function talkFromTeacher(p,ok){p.classList.remove('talk');p.style.left=p.style.top=p.style.width='';
