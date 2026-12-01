@@ -98,7 +98,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <!-- level 3: the school gate, drag the right description to each child -->
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
-  <div class="task">اُنْظُرْ إِلى الأَطْفالِ السِّتَّةِ، وَاسْحَبْ إِلى كُلِّ فَراغٍ العِبارَةَ الَّتي تَصِفُ تَصَرُّفَهُ: آمِنٌ أَمْ خَطِرٌ؟<br>اِنْتَبِهْ: عِبارَتانِ لا تَصِفانِ أَحَدًا في الصّورَةِ.</div>
+  <div class="task">اُنْظُرْ إِلى الأَطْفالِ السِّتَّةِ، وَاسْحَبْ إِلى كُلِّ فَراغٍ العِبارَةَ الَّتي تَصِفُ تَصَرُّفَهُ: آمِنٌ أَمْ خَطِرٌ؟</div>
   <div class="big"><img src="assets/images/assess/l3_gate.webp" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
   <div class="bank" id="bank"></div>
   <div class="slots" id="g3"></div>
@@ -130,8 +130,6 @@ const L3=[
  {x:55,y:45,p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ'},
  {x:77.5,y:48,p:'يَمْشي في الشّارِعِ وَعَيْنُهُ عَلى الجِهازِ'},
  {x:89,y:34,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ'}];
-// two phrases that describe nobody in the picture
-const EXTRA=['يَرْكَبُ الدَّرّاجَةَ وَعَلى رَأْسِهِ الخوذَةُ','يُخْرِجُ رَأْسَهُ مِنْ نافِذَةِ الحافِلَةِ'];
 const NEED=[3,5,5],TOTAL=[4,6,6];
 let lv=0,name='';const ans=[[],[],[]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -167,7 +165,7 @@ function build(){
  ans[2]=L3.map(x=>({...x,ok:x.p}));pins($('pins3'),ans[2]);const g3=$('g3'),bank=$('bank');g3.innerHTML='';bank.innerHTML='';sel=null;
  ans[2].forEach((x,i)=>{const s=document.createElement('div');s.className='slot';s.innerHTML=`<b>${i+1}</b><div class="gap">اِسْحَبْ هُنا</div>`;
   const gap=s.querySelector('.gap');gap.onclick=e=>{if(sel&&!e.target.closest('.chip'))place(sel,gap)};x.gap=gap;g3.appendChild(s)});
- shuffle(L3.map(x=>x.p).concat(EXTRA)).forEach(p=>bank.appendChild(chip(p)))}
+ shuffle(L3.map(x=>x.p)).forEach(p=>bank.appendChild(chip(p)))}
 function show(n){document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));scrollTo(0,0);lv=n;
  document.querySelectorAll('.who').forEach(w=>w.textContent='👦 '+name);$('next').style.display=n===4?'none':'';$('next').textContent=n===0?'اِبْدَأْ':n===3?'اِنْتَهَيْتُ ✔':'المُسْتَوى التّالي';check()}
 function check(){let ready,left=0;
