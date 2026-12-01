@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 // Salem with his backpack: two standing looks and a four-step walk cycle
 const SF={};['look','down','w1','w2','w3','w4','f0','f1','f2','f3','f4','take','hold'].forEach(n=>{SF[n]='assets/images/salem/'+n+'.webp';new Image().src=SF[n]});
-const TF={};['point','wait','w1','w2','w3','w4','f0','f1','f2','f3','f4','pick','c1','c2','c3','c4','give','gave'].forEach(n=>{TF[n]='assets/images/teacher/'+n+'.webp';new Image().src=TF[n]});
+const TF={};['point','wait','w1','w2','w3','w4','f0','f1','f2','f3','f4','pick','c1','c2','c3','c4','give','gave'].forEach(n=>{TF[n]='assets/images/teacher/'+n+'.webp'+(n==='pick'?'?v=2':'');new Image().src=TF[n]});
 const IMG={salem:SF.look,reach:'assets/images/salem-reach.webp',teacher:'assets/images/teacher.webp'};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*0.98;$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
@@ -110,7 +110,7 @@ const scenes={
    say('صارَ الشّارِعُ خالِيًا، فَيُحْضِرُ المُعَلِّمُ الكُرَةَ.');
    // 1) the teacher walks to the ball, bends and picks it up
    const bw=S.ball.offsetWidth||80,bcx=parseFloat(S.ball.style.left)+bw/2,bfoot=parseFloat(S.ball.style.top)+bw+6;
-   S.t.style.zIndex='3';feet(S.t,bcx-0.78*(S.t.offsetWidth||245),bfoot);await sleep(1800);
+   S.t.style.zIndex='3';feet(S.t,bcx-0.70*(S.t.offsetWidth||245),bfoot);await sleep(1800);
    S.t.classList.remove('back');S.t.src=TF.pick;S.ball.style.display='none';await sleep(1000);
    // 2) he carries it in both hands back to the pavement, next to Salem
    const carry=walker(S.t,{w1:TF.c1,w2:TF.c2,w3:TF.c3,w4:TF.c4,c:TF.c1},'c');
