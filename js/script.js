@@ -36,7 +36,7 @@ function dropBall(){cancelAnimationFrame(holdRaf);holdRaf=0;S.ball.classList.rem
 function pupils(ok){const box=$('pupils');box.innerHTML='';box.className=ok===undefined?'':ok?'all':'one';if(ok===undefined)return;
   for(let i=0;i<(ok?6:1);i++){const m=document.createElement('img');m.src='assets/images/kid-'+(ok?'yes':'no')+'.webp?v=2';m.alt=ok?'تلميذ يرفع علامة صح':'تلميذ يرفع علامة خطأ';m.style.animationDelay=(i*.18)+'s';box.appendChild(m)}}
 function freeze(on=true){$('stage').classList.toggle('freeze',on)}
-function hideUI(){$('bstop').style.display='none';$('stage').classList.remove('busq','crossq','freeze');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
+function hideUI(){S.s.style.opacity='';S.s.style.transform='';$('bstop').style.display='none';$('stage').classList.remove('busq','crossq','freeze');S.c3.style.left='1600px';S.s.classList.remove('flip');pupils();dropBall();['bubble','choices','vote','panel','tap','mission','hunt','story'].forEach(i=>$(i).style.display='none')}
 function stepAside(maxRight){let left=parseFloat(S.t.style.left);const w=S.t.offsetWidth||279;
   if(left+w>maxRight&&parseFloat(S.t.style.top)<300){const d=left+w-maxRight;left-=d;walkPair(800,true);[S.t,S.s].forEach(e=>{e.style.transition='left .8s ease-in-out';void e.offsetWidth;e.style.left=(parseFloat(e.style.left)-d)+'px'})}
   return left+w}
@@ -151,7 +151,11 @@ const scenes={
   q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','يَرْكُضُ إِلى الشّارِعِ، وَيُلَوِّحُ لِلسّائِقِ لِيَقِفَ','يَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ'],
   good:1,
   async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,270,ROADY-20);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ في الشّارِعِ أَمامَ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
-  async right(){S.t.classList.add('back');teacherWalk(true);salemWalk(true);S.t.style.transition=S.s.style.transition='left 1.8s ease-in-out';void S.s.offsetWidth;S.t.style.left='70px';S.s.style.left='428px';await sleep(1900);teacherWalk(false);salemWalk(false);S.t.classList.remove('back');S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='660px';await sleep(2700);return 'انْتَظَرَ سالِمٌ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
+  async right(){S.t.classList.add('back');teacherWalk(true);salemWalk(true);S.t.style.transition=S.s.style.transition='left 1.8s ease-in-out';void S.s.offsetWidth;S.t.style.left='70px';S.s.style.left='428px';await sleep(1900);teacherWalk(false);salemWalk(false);S.t.classList.remove('back');S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='660px';await sleep(2900);
+   // the bus has stopped: Salem walks to its door and climbs in
+   salemWalk(true);S.s.style.transition='left 1.6s linear';S.s.style.left='660px';await sleep(1650);salemWalk(false);
+   S.s.style.transition='opacity .8s ease-in,transform .8s ease-in';S.s.style.transform='translateY(-18px) scale(.94)';S.s.style.opacity='0';await sleep(900);
+   return 'انْتَظَرَ سالِمٌ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا، ثُمَّ صَعِدَ إِلَيْها بِهُدوءٍ.'}
  }
 };
 // ---------- station three: find the dangers in one painting of the neighbourhood ----------
