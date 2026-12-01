@@ -99,7 +99,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
   <div class="task">اُنْظُرْ إِلى الأَطْفالِ السِّتَّةِ، وَاسْحَبْ إِلى كُلِّ فَراغٍ العِبارَةَ الَّتي تَصِفُ تَصَرُّفَهُ: آمِنٌ أَمْ خَطِرٌ؟</div>
-  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=2" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
+  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=3" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
   <div class="bank" id="bank"></div>
   <div class="slots" id="g3"></div>
  </section>
@@ -124,12 +124,12 @@ const L1=[{f:'l1_seatbelt',ok:'g'},{f:'l1_helmet',ok:'g'},{f:'l1_football',ok:'r
 const L2=[{x:8,y:44,ok:'r'},{x:24,y:36,ok:'g'},{x:43,y:46,ok:'r'},{x:56,y:35,ok:'g'},{x:74,y:34,ok:'r'},{x:91,y:30,ok:'g'}];
 // level 3 — the school gate: each child, where he stands, and the phrase that describes him
 const L3=[
- {x:8,y:46,p:'يَعْبُرُ وَالإِشارَةُ حَمْراءُ'},
- {x:20.5,y:41,p:'يَنْتَظِرُ مُمْسِكًا يَدَ أُمِّهِ'},
- {x:38,y:44,p:'يَلْعَبُ بِالكُرَةِ قُرْبَ السَّيّاراتِ'},
- {x:55,y:45,p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ'},
- {x:77.5,y:48,p:'يَمْشي في الشّارِعِ وَعَيْنُهُ عَلى الجِهازِ'},
- {x:89,y:34,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ'}];
+ {x:17.5,y:46,p:'يَعْبُرُ وَالإِشارَةُ حَمْراءُ'},
+ {x:33,y:65,p:'يَنْتَظِرُ مُمْسِكًا يَدَ أُمِّهِ'},
+ {x:42,y:54,p:'يَلْعَبُ بِالكُرَةِ قُرْبَ السَّيّاراتِ'},
+ {x:59,y:51,p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ'},
+ {x:81,y:52,p:'يَمْشي في الشّارِعِ وَعَيْنُهُ عَلى الجِهازِ'},
+ {x:88.5,y:35,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ'}];
 const NEED=[3,5,5],TOTAL=[4,6,6];
 let lv=0,name='';const ans=[[],[],[]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
