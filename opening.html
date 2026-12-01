@@ -68,11 +68,11 @@ function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*0.98;$('stage')
 addEventListener('resize',fit);fit();
 // each pupil: his picture, the box of the blank sign on the picture (percent), his word and its place in the title (1 = rightmost)
 const BOYS=[
+ {img:'boy4',sign:{l:0.7,t:0.4,w:98.3,h:24.7},word:'نَفْسي',right:2},
  {img:'boy1',sign:{l:0.7,t:0.3,w:98.3,h:20.7},word:'الطَّريقِ',right:4},
  {img:'boy2',sign:{l:3.3,t:0.4,w:93.5,h:22.8},word:'أَحْمي',right:1},
- {img:'boy3',sign:{l:1.5,t:0.5,w:97,h:20.8},word:'عَلى',right:3},
- {img:'boy4',sign:{l:0.7,t:0.4,w:98.3,h:24.7},word:'نَفْسي',right:2}];
-// four places from right to left; the pupils start shuffled
+ {img:'boy3',sign:{l:1.5,t:0.5,w:97,h:20.8},word:'عَلى',right:3}];
+// four places from right to left; the pupils start shuffled so that no word stands in its own place
 const SLOT=[900,640,380,120];
 const els=BOYS.map((b,i)=>{const d=document.createElement('div');d.className='boy';
  d.innerHTML=`<img src="assets/images/opening/${b.img}.webp" alt="تلميذ يرفع لافتة"><div class="word">${b.word}</div>`;
