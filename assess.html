@@ -101,8 +101,8 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <!-- level 3: the school gate, drag the right description to each child -->
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
-  <div class="task">اُنْظُرْ إِلى الطِّفْلِ صاحِبِ الرَّقْمِ في الصّورَةِ، ثُمَّ اسْحَبْ عِبارَتَهُ إِلى مَكانِها في الجَدْوَلِ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ غَيْرُ آمِنٍ</b>.</div>
-  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=10" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
+  <div class="task">اُنْظُرْ إِلى كُلِّ طِفْلٍ بِرَقْمِهِ في الصّورَةِ، ثُمَّ اسْحَبْ عِبارَتَهُ إِلى مَكانِها في الجَدْوَلِ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ غَيْرُ آمِنٍ</b>.</div>
+  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=11" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
   <div class="bank" id="bank"></div>
   <div class="cols"><div class="col"><h3 class="cg">✔ آمِنٌ</h3><div class="zone" data-v="g"></div></div><div class="col"><h3 class="cr">✖ غَيْرُ آمِنٍ</h3><div class="zone" data-v="r"></div></div></div>
  </section>
@@ -128,12 +128,11 @@ const L2=[{x:8,y:44,ok:'r'},{x:24,y:36,ok:'g'},{x:43,y:46,ok:'r'},{x:56,y:35,ok:
 // level 3 — the school gate: each child, where he stands, and the phrase that describes him
 const L3=[
  {x:17.5,y:46,p:'يَعْبُرُ الشّارِعَ مِنْ غَيْرِ خُطوطِ المُشاةِ',ok:'r'},
- {x:29.5,y:64.5,p:'يَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ',ok:'g'},
  {x:42,y:54,p:'يَلْعَبُ بِالكُرَةِ قُرْبَ السَّيّاراتِ',ok:'r'},
  {x:59,y:51,p:'يَعْبُرُ مَعَ المُعَلِّمِ وَالسَّيّاراتُ واقِفَةٌ',ok:'g'},
  {x:83.5,y:66.5,p:'يُخْرِجُ رَأْسَهُ وَيَدَهُ مِنْ نافِذَةِ السَّيّارَةِ',ok:'r'},
  {x:88.5,y:35,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ',ok:'g'}];
-const NEED=[3,5,5],TOTAL=[4,6,6];
+const NEED=[3,5,4],TOTAL=[4,6,5];
 let lv=0,name='';const ans=[[],[],[]];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function answerBox(set,i){const d=document.createElement('div');d.className='ans';
