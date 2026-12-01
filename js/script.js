@@ -48,6 +48,7 @@ function ask(q,a,b){$('who').textContent='المعلم علي';$('btext').textCo
 function waitTap(label){return new Promise(r=>{const b=$('tap');b.textContent=label||'التالي';b.style.display='block';b.onclick=()=>{b.style.display='none';r()}})}
 // success: a talking cloud on the teacher's side (the pair steps left if there is no room)
 function talkFromTeacher(p,ok){p.classList.remove('talk');p.style.left=p.style.top=p.style.width='';
+  if(ok&&$('stage').classList.contains('busq')){p.style.left='770px';p.style.top='60px';p.style.width='490px';return}
   let left=parseFloat(S.t.style.left),top=parseFloat(S.t.style.top);const w=S.t.offsetWidth||253;
   if(ok&&left+w>825&&top<300){const d=left+w-800;left-=d;walkPair(900,true);S.t.style.transition='left .9s ease-in-out';S.s.style.transition='left .9s ease-in-out';void S.t.offsetWidth;S.t.style.left=left+'px';S.s.style.left=(parseFloat(S.s.style.left)-d)+'px'}
   const x=left+w+(left+w>860?6:34);if(!ok&&1262-x<330)return;p.classList.add('talk');p.style.left=x+'px';p.style.top='86px';p.style.width=Math.min(450,1262-x)+'px';
@@ -145,12 +146,12 @@ const scenes={
   book:'«لَا أَقْطَعُ الشَّارِعَ وَالسَّيَارَاتُ تَتَحَرَّكُ.»<small>كتاب التربية للمواطنة، الصف الثاني، ص 43</small>'
  },
  bus:{
-  setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';$('bstop').style.display='flex';$('gline').style.display='none';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.top='495px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
-  async intro(){S.bus.style.transition='left 3s ease-out';void S.bus.offsetWidth;S.bus.style.left='752px';await sleep(3000)},
+  setup(){noAnim(()=>{S.bg.style.transform='translateX(-1000px)';$('zebra').style.display='none';S.ball.style.display='none';$('bstop').style.display='flex';$('gline').style.display='none';feet(S.t,330,478);feet(S.s,190,478);S.s.classList.add('flip');$('stage').classList.add('busq');S.s.src=IMG.salem;S.bus.style.left='1500px';S.bus.style.height='270px';S.bus.style.top='452px';place(S.c1,1500,590);S.c2.style.left='1500px'})},
+  async intro(){S.bus.style.transition='left 3s ease-out';void S.bus.offsetWidth;S.bus.style.left='860px';await sleep(3000)},
   q:['الحافِلَةُ قادِمَةٌ. أَيْنَ يَنْتَظِرُ سالِمٌ؟','يَرْكُضُ إِلى الشّارِعِ، وَيُلَوِّحُ لِلسّائِقِ لِيَقِفَ','يَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ'],
   good:1,
   async wrong(){S.s.src=IMG.salem;S.s.classList.add("wig");feet(S.s,270,ROADY-20);await sleep(700);S.bus.style.transition='left 1.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='392px';await sleep(1700);freeze();return 'نَتَوَقَّفُ هُنا… ماذا كانَ سَيَحْدُثُ لِسالِمٍ في الشّارِعِ أَمامَ الحافِلَةِ؟ السّائِقُ قَدْ لا يَراهُ. نَنْتَظِرُ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى تَقِفَ الحافِلَةُ تَمامًا.'},
-  async right(){S.s.style.transition='left 1.8s ease-in-out';void S.s.offsetWidth;S.s.style.left='700px';await sleep(1900);S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='520px';await sleep(2700);return 'انْتَظَرَ سالِمٌ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
+  async right(){S.t.classList.add('back');teacherWalk(true);salemWalk(true);S.t.style.transition=S.s.style.transition='left 1.8s ease-in-out';void S.s.offsetWidth;S.t.style.left='70px';S.s.style.left='428px';await sleep(1900);teacherWalk(false);salemWalk(false);S.t.classList.remove('back');S.bus.style.transition='left 2.6s ease-out';void S.bus.offsetWidth;S.bus.style.left='660px';await sleep(2700);return 'انْتَظَرَ سالِمٌ بِجانِبِ مَوْقِفِ الحافِلَةِ حَتّى وَقَفَتِ الحافِلَةُ تَمامًا.'}
  }
 };
 // ---------- station three: find the dangers in one painting of the neighbourhood ----------
