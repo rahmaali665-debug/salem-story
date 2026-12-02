@@ -744,3 +744,17 @@ html,body{width:100%;height:100%;background:#0d1b2a;overflow:hidden;font-family:
 
 /* the passport keeps one action: on to the next station */
 #passback[hidden],#passstart[hidden],#passreset[hidden]{display:none!important}
+
+/* pedestrian signal at the zebra: red while the cars move, green when they have stopped */
+#pedsig{position:absolute;left:858px;top:238px;width:96px;height:292px;display:none;flex-direction:column;align-items:center;z-index:2}
+#stage.crossq #pedsig{display:flex}
+#pedsig .box{width:96px;box-sizing:border-box;background:#1b1b1b;border:5px solid #444;border-radius:16px;padding:7px;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:0 4px 10px #0005}
+#pedsig .box i{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#333;font-style:normal;font-size:48px;opacity:.35;transition:background .3s,opacity .3s}
+#pedsig .box i.r{background:#e0302a;opacity:1;box-shadow:0 0 14px #e0302a}
+#pedsig.go .box i.r{background:#333;opacity:.35;box-shadow:none}
+#pedsig.go .box i.g{background:#22b14c;opacity:1;box-shadow:0 0 14px #22b14c}
+#pedsig .pole{flex:1;width:14px;background:linear-gradient(90deg,#8c98a3,#dfe5ea,#8c98a3);border-radius:0 0 4px 4px}
+#stage.freeze #pedsig{filter:grayscale(.85) brightness(.92)}
+#stage.crossq #bubble.talk,#stage.crossq #bubble.talk.wide{font-size:31px;line-height:1.6;top:70px;padding:10px 22px}
+#stage.crossq #bubble.talk,#stage.crossq #bubble.talk.wide{top:14px}
+#pair{height:430px;display:none;z-index:3;filter:drop-shadow(0 7px 4px #0004)}
