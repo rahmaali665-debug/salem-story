@@ -101,13 +101,13 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <!-- level 1: four separate scenes -->
  <section class="view" id="v1">
   <div class="top"><span class="lvtag">المُسْتَوى الأَوَّلُ ⭐</span><span class="who"></span></div>
-  <div class="task">مَيِّزِ المَواقِفَ الخَطِرَةَ مِنَ المَواقِفِ الآمِنَةِ في المَشاهِدِ: اِخْتَرْ <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
+  <div class="task">مَيِّزِ المَواقِفَ الخَطِرَةَ مِنَ المَواقِفِ الآمِنَةِ في المَشاهِدِ: اِخْتَرْ <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطَرٌ</b>.</div>
   <div class="grid" id="g1"></div>
  </section>
  <!-- level 2: the market scene, six children -->
  <section class="view" id="v2">
   <div class="top"><span class="lvtag">المُسْتَوى الثّاني ⭐⭐</span><span class="who"></span></div>
-  <div class="task">في الصّورَةِ سِتَّةُ أَطْفالٍ. مَيِّزْ كُلَّ طِفْلٍ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطِرٌ</b>.</div>
+  <div class="task">في الصّورَةِ سِتَّةُ أَطْفالٍ. مَيِّزْ كُلَّ طِفْلٍ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطَرٌ</b>.</div>
   <div class="big"><img src="assets/images/assess/l3_market.webp" alt="مدخل السوق والحديقة وفيه ستة أطفال"><div id="pins2"></div></div>
   <div class="rows" id="g2"></div>
  </section>
@@ -115,7 +115,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
   <div class="task">اُنْظُرْ إِلى كُلِّ طِفْلٍ بِرَقْمِهِ في الصّورَةِ، ثُمَّ اسْحَبْ عِبارَتَهُ إِلى مَكانِها في الجَدْوَلِ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطَرٌ</b>.</div>
-  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=13" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
+  <div class="big"><img src="assets/images/assess/l3_gate.webp?v=13" alt="بوابة المدرسة وقت الانصراف وفيها خمسة أطفال"><div id="pins3"></div></div>
   <div class="bank" id="bank"></div>
   <div class="cols"><div class="col"><h3 class="cg">✔ آمِنٌ</h3><div class="zone" data-v="g"></div></div><div class="col"><h3 class="cr">✖ خَطَرٌ</h3><div class="zone" data-v="r"></div></div></div>
  </section>
@@ -152,7 +152,7 @@ let lv=0,name='';const ans=[[],[],[]];
 // the program marks every answer, keeps the first score, and the pupil fixes the red ones himself
 let mode='answer';const first=[null,null,null];
 const LIMIT=240;let left=LIMIT,tick=null,timeUp=false;
-const WORD={g:'✔ آمِنٌ',r:'✖ خَطِرٌ'};
+const WORD={g:'✔ آمِنٌ',r:'✖ خَطَرٌ'};
 function score(k){return ans[k].filter(x=>x.pick===x.ok).length}
 function mark(x){const el=x.el||x.chip,good=x.pick===x.ok;el.classList.toggle('good',good);el.classList.toggle('bad',!good);
  el.dataset.fix=x.chip?(x.ok==='g'?'⬅ مَكانُها: ✔ آمِنٌ':'⬅ مَكانُها: ✖ خَطَرٌ'):'الصَّحيحُ: '+WORD[x.ok]}
@@ -162,7 +162,7 @@ function startTimer(){left=LIMIT;timeUp=false;$('timer').hidden=false;clock();cl
  tick=setInterval(()=>{left--;clock();if(left<=0){clearInterval(tick);timeUp=true;result()}},1000)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function answerBox(set,i){const d=document.createElement('div');d.className='ans';
- [['g','✔ آمِنٌ'],['r','✖ خَطِرٌ']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=t;
+ [['g','✔ آمِنٌ'],['r','✖ خَطَرٌ']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=t;
   b.onclick=()=>{if(mode==='review'&&set[i].pick===set[i].ok)return;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set[i].pick=v;if(set[i].pin)set[i].pin.className='pin '+v;if(mode==='review')mark(set[i]);check()};d.appendChild(b)});return d}
 function scene(set,i,label){const s=document.createElement('div');s.className='sc';set[i].el=s;
  s.innerHTML=`<div class="n">${label}</div><img alt="مشهد ${label}" src="${IMG+set[i].f}.webp">`;s.appendChild(answerBox(set,i));return s}
