@@ -55,6 +55,19 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .col .cg{background:var(--green)}.col .cr{background:var(--red)}
 .zone{flex:1;min-height:200px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch;border:3px dashed transparent;border-radius:0 0 18px 18px}
 .zone.hot{border-color:var(--sun);background:#fff8e6}
+/* feedback after each level: green = right, red = wrong, then the pupil fixes the red ones */
+.row{border:4px solid transparent}
+.sc.good,.row.good{border-color:var(--green);background:#eaf8ee}
+.sc.bad,.row.bad{border-color:var(--red);background:#fdecec}
+.sc.bad::after,.row.bad::after,.chip.bad::after{content:attr(data-fix);display:block;font-size:18px;font-weight:800;color:var(--red);text-align:center}
+.row.bad{flex-wrap:wrap}.row.bad::after{width:100%}
+.chip.good{border-color:var(--green);background:#eaf8ee;cursor:default}
+.chip.bad{border-color:var(--red);background:#fdecec}
+.chip.bad::after{margin-top:4px}
+/* five-minute timer */
+.timer{font-size:clamp(22px,3vw,28px);font-weight:800;align-self:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 14px;direction:ltr}
+.timer.low{color:var(--red);border-color:var(--red)}
+.tup{font-size:22px;font-weight:800;color:var(--red)}
 
 /* bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;background:#ffffffe8;backdrop-filter:blur(4px);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;box-shadow:0 -4px 14px #0002}
@@ -112,12 +125,13 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
    <div class="stars" id="rstars"></div>
    <h2 id="rtitle"></h2>
    <p class="sub" id="rname"></p>
+   <p class="tup" id="rtime" hidden>⏱️ اِنْتَهى الوَقْتُ</p>
    <table><thead><tr><th>المُسْتَوى</th><th>إِجاباتي الصَّحيحَةُ</th><th>المِعْيارُ</th><th>النَّتيجَةُ</th></tr></thead><tbody id="rbody"></tbody></table>
    <p class="note">👀 أَرِ مُعَلِّمَكَ هذِهِ الشّاشَةَ.</p>
   </div>
  </section>
 </main>
-<div class="bar"><span class="hint" id="hint"></span><button class="btn" id="next" type="button">اِبْدَأْ</button></div>
+<div class="bar"><span class="timer" id="timer" hidden>⏱️ 5:00</span><span class="hint" id="hint"></span><button class="btn" id="next" type="button">اِبْدَأْ</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const IMG='assets/images/assess/';
@@ -134,38 +148,55 @@ const L3=[
  {x:84,y:24,p:'يَنْتَظِرُ داخِلَ سورِ المَدْرَسَةِ',ok:'g'}];
 const NEED=[3,5,4],TOTAL=[4,6,5];
 let lv=0,name='';const ans=[[],[],[]];
+// mode: 'answer' while the pupil answers a level, 'review' after he presses the button:
+// the program marks every answer, keeps the first score, and the pupil fixes the red ones himself
+let mode='answer';const first=[null,null,null];
+const LIMIT=300;let left=LIMIT,tick=null,timeUp=false;
+const WORD={g:'✔ آمِنٌ',r:'✖ خَطِرٌ'};
+function score(k){return ans[k].filter(x=>x.pick===x.ok).length}
+function mark(x){const el=x.el||x.chip,good=x.pick===x.ok;el.classList.toggle('good',good);el.classList.toggle('bad',!good);
+ el.dataset.fix=x.chip?(x.ok==='g'?'⬅ مَكانُها: ✔ آمِنٌ':'⬅ مَكانُها: ✖ غَيْرُ آمِنٍ'):'الصَّحيحُ: '+WORD[x.ok]}
+function review(k){ans[k].forEach(mark)}
+function clock(){const m=Math.floor(left/60),s=left%60;const t=$('timer');t.textContent='⏱️ '+m+':'+String(s).padStart(2,'0');t.classList.toggle('low',left<=60)}
+function startTimer(){left=LIMIT;timeUp=false;$('timer').hidden=false;clock();clearInterval(tick);
+ tick=setInterval(()=>{left--;clock();if(left<=0){clearInterval(tick);timeUp=true;result()}},1000)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function answerBox(set,i){const d=document.createElement('div');d.className='ans';
  [['g','✔ آمِنٌ'],['r','✖ خَطِرٌ']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=t;
-  b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set[i].pick=v;if(set[i].pin)set[i].pin.className='pin '+v;check()};d.appendChild(b)});return d}
-function scene(set,i,label){const s=document.createElement('div');s.className='sc';
+  b.onclick=()=>{if(mode==='review'&&set[i].pick===set[i].ok)return;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set[i].pick=v;if(set[i].pin)set[i].pin.className='pin '+v;if(mode==='review')mark(set[i]);check()};d.appendChild(b)});return d}
+function scene(set,i,label){const s=document.createElement('div');s.className='sc';set[i].el=s;
  s.innerHTML=`<div class="n">${label}</div><img alt="مشهد ${label}" src="${IMG+set[i].f}.webp">`;s.appendChild(answerBox(set,i));return s}
 function pins(box,list){box.innerHTML='';list.forEach((x,i)=>{const p=document.createElement('div');p.className='pin';p.textContent=i+1;p.style.left=x.x+'%';p.style.top=x.y+'%';box.appendChild(p);x.pin=p})}
 // level 3: the pupil drags each phrase into the safe or the not-safe column (or back to the bank)
 function chip(item){const c=document.createElement('div');c.className='chip';c.innerHTML='<i>'+item.n+'</i>'+item.p;item.chip=c;
- c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let ghost=null,hot=null;
+ c.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='review'&&item.pick===item.ok)return;const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let ghost=null,hot=null;
   const move=ev=>{if(!ghost){if(Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<6)return;ghost=c.cloneNode(true);ghost.classList.add('drag');ghost.style.width=r.width+'px';document.body.appendChild(ghost);c.style.opacity=.35}
    ghost.style.left=(ev.clientX-dx)+'px';ghost.style.top=(ev.clientY-dy)+'px';
    const z=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.zone,.bank');if(hot&&hot!==z)hot.classList.remove('hot');hot=z;if(z)z.classList.add('hot')};
   const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-   if(!ghost)return;ghost.remove();c.style.opacity='';if(hot){hot.classList.remove('hot');hot.appendChild(c);item.pick=hot.dataset.v||null;check()}};
+   if(!ghost)return;ghost.remove();c.style.opacity='';if(hot){hot.classList.remove('hot');hot.appendChild(c);item.pick=hot.dataset.v||null;if(mode==='review')mark(item);check()}};
   addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
  return c}
 function build(){
  ans[0]=shuffle(L1.map(x=>({...x})));const g1=$('g1');g1.innerHTML='';ans[0].forEach((x,i)=>g1.appendChild(scene(ans[0],i,'المَشْهَدُ '+(i+1))));
  ans[1]=L2.map(x=>({...x}));pins($('pins2'),ans[1]);const g2=$('g2');g2.innerHTML='';
- ans[1].forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b>${i+1}</b>`;r.appendChild(answerBox(ans[1],i));g2.appendChild(r)});
+ ans[1].forEach((x,i)=>{const r=document.createElement('div');r.className='row';x.el=r;r.innerHTML=`<b>${i+1}</b>`;r.appendChild(answerBox(ans[1],i));g2.appendChild(r)});
  ans[2]=L3.map((x,i)=>({...x,n:i+1,pick:null}));pins($('pins3'),ans[2]);const bank=$('bank');bank.innerHTML='';document.querySelectorAll('#v3 .zone').forEach(z=>z.innerHTML='');
  ans[2].forEach(x=>bank.appendChild(chip(x)))}
-function show(n){document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));scrollTo(0,0);lv=n;
- document.querySelectorAll('.who').forEach(w=>w.textContent='👦 '+name);$('next').style.display=n===4?'none':'';$('next').textContent=n===0?'اِبْدَأْ':n===3?'اِنْتَهَيْتُ ✔':'المُسْتَوى التّالي';check()}
-function check(){let ready,left=0;
+function show(n){document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));scrollTo(0,0);lv=n;mode='answer';
+ document.querySelectorAll('.who').forEach(w=>w.textContent='👦 '+name);$('next').style.display=n===4?'none':'';$('next').textContent=n===0?'اِبْدَأْ':'تَحَقَّقْ مِنْ إِجاباتي ✔';check()}
+function check(){let ready,n=0;
  if(lv===0){ready=$('nm').value.trim().length>1;$('hint').textContent=ready?'':'اُكْتُبِ اسْمَكَ أَوَّلًا'}
- else if(lv<4){left=ans[lv-1].filter(x=>!x.pick).length;ready=left===0;$('hint').textContent=ready?'':'بَقِيَ '+left+' مِنْ '+ans[lv-1].length}
+ else if(lv<4&&mode==='answer'){n=ans[lv-1].filter(x=>!x.pick).length;ready=n===0;$('hint').textContent=ready?'':'بَقِيَ '+n+' مِنْ '+ans[lv-1].length}
+ else if(lv<4){n=ans[lv-1].filter(x=>x.pick!==x.ok).length;ready=n===0;$('hint').textContent=ready?'✔ أَحْسَنْتَ! صَحَّحْتَ إِجاباتِكَ':'صَحِّحِ الإِجاباتِ الحَمْراءَ: بَقِيَ '+n}
  $('next').disabled=!ready}
 $('nm').addEventListener('input',check);
-$('next').onclick=()=>{if($('next').disabled)return;if(lv===0){name=$('nm').value.trim();build();show(1)}else if(lv<3)show(lv+1);else result()};
-function result(){let passed=0;const rows=[0,1,2].map(k=>{const c=ans[k].filter(x=>x.pick===x.ok).length,ok=c>=NEED[k];if(ok)passed++;
+$('next').onclick=()=>{if($('next').disabled||timeUp)return;
+ if(lv===0){name=$('nm').value.trim();build();show(1);startTimer()}
+ else if(mode==='answer'){first[lv-1]=score(lv-1);mode='review';review(lv-1);$('next').textContent=lv<3?'المُسْتَوى التّالي':'نَتيجَتي';scrollTo(0,0);check()}
+ else if(lv<3)show(lv+1);else result()};
+function result(){clearInterval(tick);[0,1,2].forEach(k=>{if(first[k]===null)first[k]=score(k)});$('rtime').hidden=!timeUp;$('timer').hidden=true;$('hint').textContent='';
+ let passed=0;const rows=[0,1,2].map(k=>{const c=first[k],ok=c>=NEED[k];if(ok)passed++;
   return `<tr><td>${'⭐'.repeat(k+1)}</td><td>${c} مِنْ ${TOTAL[k]}</td><td>${NEED[k]} مِنْ ${TOTAL[k]}</td><td class="${ok?'ok':'no'}">${ok?'✔ حَقَّقَ':'✖ لَمْ يُحَقِّقْ'}</td></tr>`});
  $('rbody').innerHTML=rows.join('');$('rstars').textContent='★'.repeat(passed)+'☆'.repeat(3-passed);
  $('rtitle').textContent=passed===3?'أَحْسَنْتَ! تُمَيِّزُ الخَطَرَ مِنَ الأَمانِ':passed?'أَحْسَنْتَ! واصِلِ التَّدَرُّبَ':'نَتَدَرَّبُ مَعًا مَرَّةً أُخْرى';
