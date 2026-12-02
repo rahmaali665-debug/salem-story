@@ -64,7 +64,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
 .chip.good{border-color:var(--green);background:#eaf8ee;cursor:default}
 .chip.bad{border-color:var(--red);background:#fdecec}
 .chip.bad::after{margin-top:4px}
-/* five-minute timer */
+/* four-minute timer */
 .timer{font-size:clamp(22px,3vw,28px);font-weight:800;align-self:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 14px;direction:ltr}
 .timer.low{color:var(--red);border-color:var(--red)}
 .tup{font-size:22px;font-weight:800;color:var(--red)}
@@ -114,10 +114,10 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
  <!-- level 3: the school gate, drag the right description to each child -->
  <section class="view" id="v3">
   <div class="top"><span class="lvtag">المُسْتَوى الثّالِثُ ⭐⭐⭐</span><span class="who"></span></div>
-  <div class="task">اُنْظُرْ إِلى كُلِّ طِفْلٍ بِرَقْمِهِ في الصّورَةِ، ثُمَّ اسْحَبْ عِبارَتَهُ إِلى مَكانِها في الجَدْوَلِ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ غَيْرُ آمِنٍ</b>.</div>
+  <div class="task">اُنْظُرْ إِلى كُلِّ طِفْلٍ بِرَقْمِهِ في الصّورَةِ، ثُمَّ اسْحَبْ عِبارَتَهُ إِلى مَكانِها في الجَدْوَلِ: <b class="tg">✔ آمِنٌ</b> أَوْ <b class="tr">✖ خَطَرٌ</b>.</div>
   <div class="big"><img src="assets/images/assess/l3_gate.webp?v=13" alt="بوابة المدرسة وقت الانصراف وفيها ستة أطفال"><div id="pins3"></div></div>
   <div class="bank" id="bank"></div>
-  <div class="cols"><div class="col"><h3 class="cg">✔ آمِنٌ</h3><div class="zone" data-v="g"></div></div><div class="col"><h3 class="cr">✖ غَيْرُ آمِنٍ</h3><div class="zone" data-v="r"></div></div></div>
+  <div class="cols"><div class="col"><h3 class="cg">✔ آمِنٌ</h3><div class="zone" data-v="g"></div></div><div class="col"><h3 class="cr">✖ خَطَرٌ</h3><div class="zone" data-v="r"></div></div></div>
  </section>
  <!-- result -->
  <section class="view" id="v4">
@@ -131,7 +131,7 @@ h1{margin:6px 0 2px;text-align:center;font-size:clamp(28px,5vw,44px);color:#b312
   </div>
  </section>
 </main>
-<div class="bar"><span class="timer" id="timer" hidden>⏱️ 5:00</span><span class="hint" id="hint"></span><button class="btn" id="next" type="button">اِبْدَأْ</button></div>
+<div class="bar"><span class="timer" id="timer" hidden>⏱️ 4:00</span><span class="hint" id="hint"></span><button class="btn" id="next" type="button">اِبْدَأْ</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const IMG='assets/images/assess/';
@@ -151,11 +151,11 @@ let lv=0,name='';const ans=[[],[],[]];
 // mode: 'answer' while the pupil answers a level, 'review' after he presses the button:
 // the program marks every answer, keeps the first score, and the pupil fixes the red ones himself
 let mode='answer';const first=[null,null,null];
-const LIMIT=300;let left=LIMIT,tick=null,timeUp=false;
+const LIMIT=240;let left=LIMIT,tick=null,timeUp=false;
 const WORD={g:'✔ آمِنٌ',r:'✖ خَطِرٌ'};
 function score(k){return ans[k].filter(x=>x.pick===x.ok).length}
 function mark(x){const el=x.el||x.chip,good=x.pick===x.ok;el.classList.toggle('good',good);el.classList.toggle('bad',!good);
- el.dataset.fix=x.chip?(x.ok==='g'?'⬅ مَكانُها: ✔ آمِنٌ':'⬅ مَكانُها: ✖ غَيْرُ آمِنٍ'):'الصَّحيحُ: '+WORD[x.ok]}
+ el.dataset.fix=x.chip?(x.ok==='g'?'⬅ مَكانُها: ✔ آمِنٌ':'⬅ مَكانُها: ✖ خَطَرٌ'):'الصَّحيحُ: '+WORD[x.ok]}
 function review(k){ans[k].forEach(mark)}
 function clock(){const m=Math.floor(left/60),s=left%60;const t=$('timer');t.textContent='⏱️ '+m+':'+String(s).padStart(2,'0');t.classList.toggle('low',left<=60)}
 function startTimer(){left=LIMIT;timeUp=false;$('timer').hidden=false;clock();clearInterval(tick);
